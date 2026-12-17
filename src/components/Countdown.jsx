@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { CalendarCheck, CalendarPlus } from 'lucide-react'
 import { wedding } from '../data/wedding'
 import { downloadWeddingCalendar } from '../utils/calendar'
-import { CornerCurl, Divider, Motif } from './Ornaments'
+import { Divider, Motif } from './Ornaments'
 import { Reveal } from './Reveal'
 import GoldMotes from './GoldMotes'
 
@@ -94,19 +94,18 @@ export default function Countdown() {
             Counting Down to <span className="italic text-champagne/95">Forever</span>
           </h2>
           <Divider className="mt-5" max="max-w-[11rem]" />
-          <p className="eyebrow mt-5 text-champagne/60">
-            {wedding.date.weekday} · 17 January 2027 · Nikkah {wedding.time.nikkahShort} · Ceremony {wedding.time.display}
+          <p className="mt-5 font-sans text-[0.62rem] uppercase tracking-[0.18em] text-champagne/75">
+            {wedding.date.full}
+          </p>
+          <p className="mx-auto mt-1 max-w-[34ch] font-sans text-[0.56rem] uppercase leading-relaxed tracking-[0.16em] text-champagne/55">
+            Nikkah {wedding.time.nikkahShort} <span aria-hidden="true">·</span> Ceremony {wedding.time.display}
           </p>
         </Reveal>
 
         {/* framed countdown */}
-        <Reveal delay={0.12} y={26} className="relative mt-10 sm:mt-12">
-          <div className="relative border border-gold/30 bg-black/15 px-3 py-8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)] backdrop-blur-[2px] sm:px-8 sm:py-11">
-            <div className="pointer-events-none absolute inset-[5px] border border-gold/12" aria-hidden="true" />
-            <CornerCurl className="absolute -left-[2px] -top-[2px] h-7 w-7 text-gold/55" />
-            <CornerCurl className="absolute -right-[2px] -top-[2px] h-7 w-7 text-gold/55 [transform:scaleX(-1)]" />
-            <CornerCurl className="absolute -bottom-[2px] -left-[2px] h-7 w-7 text-gold/55 [transform:scaleY(-1)]" />
-            <CornerCurl className="absolute -bottom-[2px] -right-[2px] h-7 w-7 text-gold/55 [transform:scale(-1)]" />
+        <Reveal delay={0.12} y={26} className="relative mt-8 sm:mt-10">
+          <div className="relative rounded-[1.25rem] border border-gold/35 bg-gradient-to-br from-[#2b3b2d]/90 via-[#1c2b22]/95 to-[#142119]/95 px-2 py-5 shadow-[0_28px_68px_-34px_rgba(0,0,0,0.8)] sm:px-8 sm:py-8">
+
 
             <AnimatePresence mode="wait" initial={false}>
               {t.done ? (
@@ -132,16 +131,15 @@ export default function Countdown() {
                   initial={false}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.8, ease: EASE }}
-                  className="grid grid-cols-4 gap-2 sm:gap-4"
+                  className="grid grid-cols-4 divide-x divide-gold/25"
                 >
                   {units.map((u) => (
                     <div
                       key={u.label}
-                      className="relative flex flex-col items-center border border-gold/25 bg-black/20 px-1 py-4 shadow-[inset_0_0_20px_rgba(182,154,96,0.06)] sm:py-6"
-                      style={{ borderRadius: '999px 999px 6px 6px' }}
+                      className="relative flex min-w-0 flex-col items-center px-1 py-2.5 sm:py-3.5"
                     >
                       <Digit value={u.value} pad={u.pad} reduced={reduce} />
-                      <span className="mt-2.5 font-sans text-[0.5rem] uppercase tracking-[0.14em] text-champagne/72 sm:mt-3 sm:text-[0.58rem] sm:tracking-[0.28em]">
+                      <span className="mt-2.5 font-sans text-[0.48rem] uppercase tracking-[0.12em] text-champagne/75 sm:mt-3 sm:text-[0.58rem] sm:tracking-[0.22em]">
                         {u.label}
                       </span>
                     </div>
@@ -182,7 +180,7 @@ function Digit({ value, pad, reduced }) {
     <span
       className="relative flex items-center justify-center overflow-hidden font-display font-normal tabular-nums text-ivory"
       style={{
-        fontSize: 'clamp(1.6rem, 7.5vw, 2.95rem)',
+        fontSize: 'clamp(1.8rem, 9vw, 3.2rem)',
         lineHeight: 1.08,
         height: '1.2em',
       }}
