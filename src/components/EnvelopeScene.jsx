@@ -15,27 +15,28 @@ import GoldMotes from './GoldMotes'
 import { CornerCurl, Divider, Motif } from './Ornaments'
 
 const EASE = [0.22, 1, 0.36, 1]
-const SILK_IN_OUT = [0.65, 0.05, 0.36, 1]
+const SILK = [0.28, 0.85, 0.32, 1]
 
 /**
  * ACT I — the sealed envelope.
  *
- * Continuous cinema choreography:
- *   0.00s ribbonTug     — bow tails tug outward, knot loosens
- *   0.30s ribbonUntie   — satin loops uncurl, cast shadow lifts
- *   0.78s ribbonGone    — untied ribbon sweeps away left & right
- *   1.18s sealCrack     — golden fracture line illuminates across the wax
- *   1.46s sealBreak     — wax seal splits & peels away
- *   1.85s flapOpen      — 3D flap unfolds (-172deg), revealing emerald botanical liner
- *   2.75s letterRise    — envelope glides down as arched floral card slides out
- *   3.45s letterForward — card clears pocket & floats forward with light sweep
- *   4.15s exit          — envelope fades below; card blooms seamlessly into full view
+ * Physically grounded sequence:
+ *   0.00s ribbonUntie — bow loops draw inward through the knot as tails tug out
+ *   0.46s ribbonGone  — ribbon sashes retract cleanly inside envelope edges & fade
+ *   0.82s sealCrack   — golden hairline fracture appears across the wax seal
+ *   1.08s sealBreak   — wax halves split apart and tumble with golden flecks
+ *   1.42s flapOpen    — header lifts away; 3D flap folds open (-174deg), revealing
+ *                       the emerald botanical liner & pocket mouth
+ *   2.25s letterRise  — arched ivory card slides smoothly UP out of the pocket
+ *                       while remaining visibly tucked at its base (NO floating gap!)
+ *   3.20s exit        — envelope sinks away below while the card blooms seamlessly
+ *                       into the full InvitationCard
+ *   4.05s onComplete  — unmounts scene & focuses #invitation
  */
 export default function EnvelopeScene({ onComplete, onReveal }) {
   const reduce = useReducedMotion()
   const [stage, setStage] = useState('sealed')
   const [flapBehind, setFlapBehind] = useState(false)
-  const [letterForward, setLetterForward] = useState(false)
   const [busy, setBusy] = useState(false)
   const timers = useRef([])
   const alive = useRef(true)
@@ -78,18 +79,17 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
       timers.current.push(setTimeout(() => alive.current && fn(), ms * speed))
 
     at(0, () => setStage('ribbonUntie'))
-    at(560, () => setStage('ribbonGone'))
-    at(1040, () => setStage('sealCrack'))
-    at(1300, () => setStage('sealBreak'))
-    at(1680, () => setStage('flapOpen'))
-    at(2100, () => setFlapBehind(true))
-    at(2480, () => setStage('letterRise'))
-    at(3020, () => setLetterForward(true))
-    at(3560, () => {
+    at(460, () => setStage('ribbonGone'))
+    at(820, () => setStage('sealCrack'))
+    at(1080, () => setStage('sealBreak'))
+    at(1420, () => setStage('flapOpen'))
+    at(1840, () => setFlapBehind(true))
+    at(2250, () => setStage('letterRise'))
+    at(3200, () => {
       setStage('exit')
       onReveal?.()
     })
-    at(4420, () => onComplete())
+    at(4080, () => onComplete())
   }, [busy, stage, reduce, onComplete, onReveal])
 
   const bowPhase =
@@ -125,7 +125,7 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
       className="fixed inset-0 z-50 paper-green overflow-hidden"
       initial={{ opacity: 1 }}
       animate={{ opacity: exiting ? 0 : 1 }}
-      transition={{ duration: reduce ? 0.2 : 0.86, ease: EASE }}
+      transition={{ duration: reduce ? 0.2 : 0.85, ease: EASE }}
       style={{ pointerEvents: exiting ? 'none' : 'auto', willChange: 'opacity' }}
     >
       <SceneAtmosphere floralX={floralX} floralY={floralY} dim={letterUp} />
@@ -149,8 +149,8 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
 
       <motion.div
         className="scene-height relative z-10 flex flex-col items-center justify-center px-4 pb-6 pt-5 sm:px-10 sm:py-6"
-        animate={exiting ? { scale: reduce ? 1 : 1.04 } : { scale: 1 }}
-        transition={{ duration: reduce ? 0.2 : 1.0, ease: EASE }}
+        animate={exiting ? { scale: reduce ? 1 : 1.03 } : { scale: 1 }}
+        transition={{ duration: reduce ? 0.2 : 0.85, ease: EASE }}
       >
         {/* ——— the invitation header ——— */}
         <motion.div
@@ -158,12 +158,12 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{
             opacity: exiting ? 0 : flapOpening ? 0 : 1,
-            y: flapOpening ? -22 : 0,
+            y: flapOpening ? -20 : 0,
           }}
           transition={{
-            duration: flapOpening ? (reduce ? 0.2 : 0.75) : 1.1,
+            duration: flapOpening ? (reduce ? 0.2 : 0.65) : 1.05,
             ease: EASE,
-            delay: flapOpening ? 0 : reduce ? 0 : 0.1,
+            delay: flapOpening ? 0 : reduce ? 0 : 0.08,
           }}
         >
           <Motif className="mb-2 h-5 w-5 text-gold/65" />
@@ -199,9 +199,9 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
         <motion.div
           className="envelope-size relative z-10 mt-[clamp(0.8rem,2.4vh,1.6rem)]"
           style={{ aspectRatio: '1.46 / 1', perspective: 1600 }}
-          initial={{ opacity: 0, y: 22, scale: 0.98 }}
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.15, ease: EASE }}
+          transition={{ duration: 1.05, ease: EASE }}
           onPointerMove={onPointerMove}
           onPointerLeave={onPointerLeave}
         >
@@ -215,7 +215,7 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
             }}
             animate={{ opacity: letterUp ? 0.5 : 1, scale: [1, 1.07, 1] }}
             transition={{
-              opacity: { duration: 1.0 },
+              opacity: { duration: 0.9 },
               scale: { duration: 7.5, repeat: Infinity, ease: 'easeInOut' },
             }}
           />
@@ -233,7 +233,6 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
               flapOpening={flapOpening}
               flapBehind={flapBehind}
               letterUp={letterUp}
-              letterForward={letterForward}
               exiting={exiting}
               reduce={reduce}
             />
@@ -255,11 +254,11 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-5 left-1/2 h-7 w-[88%] -translate-x-1/2 rounded-[50%] bg-black/55 blur-xl"
             animate={{
-              opacity: letterUp ? 0.14 : 0.54,
-              scaleY: letterUp ? 0.42 : 1,
-              y: letterUp ? 98 : 0,
+              opacity: letterUp ? 0.16 : 0.54,
+              scaleY: letterUp ? 0.48 : 1,
+              y: letterUp ? 56 : 0,
             }}
-            transition={{ duration: 1.3, ease: EASE }}
+            transition={{ duration: 1.0, ease: EASE }}
           />
         </motion.div>
 
@@ -269,9 +268,9 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: ribbonUntied ? 0 : 1, y: ribbonUntied ? 8 : 0 }}
           transition={{
-            duration: 0.65,
+            duration: 0.55,
             ease: EASE,
-            delay: ribbonUntied ? 0 : reduce ? 0 : 0.65,
+            delay: ribbonUntied ? 0 : reduce ? 0 : 0.6,
           }}
           style={{ pointerEvents: ribbonUntied ? 'none' : 'auto' }}
         >
@@ -302,7 +301,10 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   The physical envelope assembly
+   The physical envelope assembly.
+   LetterFace stays at zIndex=14 (behind Pocket zIndex=25, in front
+   of Interior zIndex=6 and open Flap zIndex=4) so its base remains
+   physically tucked inside the pocket as it rises out!
    ───────────────────────────────────────────────────────────── */
 function Envelope({
   bowPhase,
@@ -313,22 +315,21 @@ function Envelope({
   flapOpening,
   flapBehind,
   letterUp,
-  letterForward,
   exiting,
   reduce,
 }) {
-  const dur = reduce ? 0.25 : undefined
+  const dur = reduce ? 0.22 : undefined
 
   const envelopeSink = exiting
-    ? { y: 155, scale: 0.86, rotate: -1, opacity: 0 }
+    ? { y: 145, scale: 0.88, rotate: -0.8, opacity: 0 }
     : letterUp
-      ? { y: 110, scale: 0.9, rotate: -0.6, opacity: 1 }
+      ? { y: 58, scale: 0.94, rotate: -0.4, opacity: 1 }
       : { y: 0, scale: 1, rotate: 0, opacity: 1 }
 
   const sinkTransition = {
-    duration: dur ?? (exiting ? 0.82 : 1.15),
+    duration: dur ?? (exiting ? 0.78 : 0.98),
     ease: EASE,
-    opacity: { duration: exiting ? (reduce ? 0.2 : 0.55) : 0.35 },
+    opacity: { duration: exiting ? (reduce ? 0.18 : 0.52) : 0.35 },
   }
 
   return (
@@ -350,7 +351,7 @@ function Envelope({
       <motion.div
         className="absolute inset-x-0 top-0"
         style={{
-          height: '60%',
+          height: '62%',
           perspective: 1400,
           zIndex: flapBehind ? 4 : 34,
         }}
@@ -362,15 +363,16 @@ function Envelope({
           style={{
             transformOrigin: 'top center',
             transformStyle: 'preserve-3d',
+            willChange: 'transform',
           }}
           animate={
             flapOpening
-              ? { rotateX: reduce ? -160 : -172 }
+              ? { rotateX: reduce ? -160 : -174 }
               : { rotateX: 0 }
           }
           transition={{
-            duration: dur ?? 1.15,
-            ease: SILK_IN_OUT,
+            duration: dur ?? 0.95,
+            ease: SILK,
           }}
         >
           {/* Front ivory face */}
@@ -472,28 +474,28 @@ function Envelope({
         <motion.div
           className="absolute inset-x-0 top-0 h-[18%] bg-gradient-to-b from-black/25 to-transparent"
           animate={{ opacity: flapOpening ? 1 : 0 }}
-          transition={{ duration: dur ?? 1.0, ease: EASE }}
+          transition={{ duration: dur ?? 0.85, ease: EASE }}
         />
       </motion.div>
 
-      {/* 4. The Arched Floral Invitation Card — ONE monotonic upward & forward glide (never reverses!) */}
+      {/* 4. The Arched Floral Invitation Card — slides straight out of the pocket (base stays tucked inside!) */}
       <motion.div
-        className="absolute left-[10%] right-[10%] top-[8%] h-[85%]"
+        className="absolute left-[10%] right-[10%] top-[8%] h-[86%]"
         initial={false}
         animate={
           exiting
-            ? { y: '-68%', scale: 1.24, rotate: 0, opacity: 0 }
+            ? { y: '-60%', scale: 1.22, rotate: 0, opacity: 0 }
             : letterUp
-              ? { y: '-56%', scale: 1.1, rotate: -0.4, opacity: 1 }
+              ? { y: '-48%', scale: 1.04, rotate: -0.4, opacity: 1 }
               : { y: '6%', scale: 0.96, rotate: 0, opacity: 1 }
         }
         transition={{
-          duration: dur ?? (exiting ? 0.82 : 1.18),
+          duration: dur ?? (exiting ? 0.78 : 0.98),
           ease: EASE,
-          opacity: { duration: exiting ? (reduce ? 0.18 : 0.58) : 0.3, ease: EASE },
+          opacity: { duration: exiting ? (reduce ? 0.18 : 0.56) : 0.3, ease: EASE },
         }}
         style={{
-          zIndex: letterForward ? 36 : 14,
+          zIndex: exiting ? 36 : 14,
           willChange: 'transform, opacity',
         }}
       >
@@ -637,7 +639,7 @@ function LetterFace({ visible }) {
         }}
         initial={{ x: '-130%' }}
         animate={{ x: visible ? '230%' : '-130%' }}
-        transition={{ duration: 1.5, ease: 'easeInOut', delay: visible ? 0.25 : 0 }}
+        transition={{ duration: 1.4, ease: 'easeInOut', delay: visible ? 0.2 : 0 }}
       />
 
       <div className="relative flex h-full flex-col items-center justify-center px-[1.5em] pt-[24%] text-center">
@@ -705,7 +707,8 @@ function LetterFace({ visible }) {
   )
 }
 
-/* Satin ribbon sash, animated silk bow, and wax seal */
+/* Satin ribbon sash (clipped cleanly to the envelope so it never sticks out like rigid bars),
+   animated silk bow, and tactile wax seal break */
 function Ribbon({
   bowPhase,
   untied,
@@ -721,7 +724,7 @@ function Ribbon({
       setWaxCleared(false)
       return undefined
     }
-    const id = setTimeout(() => setWaxCleared(true), 880)
+    const id = setTimeout(() => setWaxCleared(true), 760)
     return () => clearTimeout(id)
   }, [sealBroken])
 
@@ -729,93 +732,75 @@ function Ribbon({
     background:
       'linear-gradient(180deg, #FFFDF6 0%, #F4E9D2 18%, #E5D4B3 46%, #CCB68D 64%, #EADCC0 84%, #FCF4E3 100%)',
     boxShadow:
-      '0 5px 11px -3px rgba(52,38,16,0.42), 0 1px 0 rgba(255,255,255,0.75) inset, 0 -1px 0 rgba(120,98,60,0.28) inset',
+      '0 4px 9px -3px rgba(52,38,16,0.4), 0 1px 0 rgba(255,255,255,0.75) inset, 0 -1px 0 rgba(120,98,60,0.28) inset',
   }
 
   return (
     <>
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0"
-        style={{
-          top: '39.5%',
-          height: 'clamp(12px, 5.2%, 18px)',
-          background:
-            'linear-gradient(180deg, rgba(48,34,12,0.22), rgba(48,34,12,0.04))',
-          filter: 'blur(3px)',
-        }}
-        animate={{ opacity: gone ? 0 : untied ? 0.35 : 0.85 }}
-        transition={{ duration: reduce ? 0.2 : 0.5 }}
-      />
+      {/* Ribbon bands clipped cleanly within envelope silhouette */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[4px]">
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-x-0"
+          style={{
+            top: '39.5%',
+            height: 'clamp(12px, 5.2%, 18px)',
+            background:
+              'linear-gradient(180deg, rgba(48,34,12,0.2), rgba(48,34,12,0.04))',
+            filter: 'blur(3px)',
+          }}
+          animate={{ opacity: gone ? 0 : untied ? 0.45 : 0.85 }}
+          transition={{ duration: reduce ? 0.18 : 0.4 }}
+        />
 
-      <motion.div
-        className="pointer-events-none absolute border-y border-gold/30"
-        style={{
-          top: '38%',
-          left: '-0.5%',
-          width: '51%',
-          height: 'clamp(11px, 4.8%, 17px)',
-          borderTopLeftRadius: 3,
-          borderBottomLeftRadius: 3,
-          ...bandStyle,
-        }}
-        animate={
-          gone
-            ? {
-              x: '-114%',
-              y: '38%',
-              rotate: -16,
-              scaleX: 0.78,
-              scaleY: 0.9,
-              opacity: 0,
-            }
-            : untied
-              ? { x: '-2%', y: '3%', rotate: 2, scaleX: 1, opacity: 1 }
-              : { x: 0, y: 0, rotate: 0, scaleX: 1, opacity: 1 }
-        }
-        transition={{
-          duration: reduce ? 0.25 : 0.85,
-          ease: SILK_IN_OUT,
-          opacity: { duration: reduce ? 0.2 : 0.5, ease: 'easeIn', delay: gone ? 0.12 : 0 },
-        }}
-      >
-        <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-[#9e8455]/45 to-transparent" />
-      </motion.div>
+        {/* Left sash retracts smoothly around the left edge of the envelope */}
+        <motion.div
+          className="absolute origin-left border-y border-gold/30"
+          style={{
+            top: '38%',
+            left: 0,
+            width: '50.5%',
+            height: 'clamp(11px, 4.8%, 17px)',
+            willChange: 'transform, opacity',
+            ...bandStyle,
+          }}
+          animate={
+            gone
+              ? { scaleX: 0, opacity: 0, y: 2 }
+              : untied
+                ? { scaleX: 0.96, opacity: 0.95, y: 1 }
+                : { scaleX: 1, opacity: 1, y: 0 }
+          }
+          transition={{
+            duration: reduce ? 0.2 : gone ? 0.48 : 0.42,
+            ease: SILK,
+          }}
+        />
 
-      <motion.div
-        className="pointer-events-none absolute border-y border-gold/30"
-        style={{
-          top: '38%',
-          right: '-0.5%',
-          width: '51%',
-          height: 'clamp(11px, 4.8%, 17px)',
-          borderTopRightRadius: 3,
-          borderBottomRightRadius: 3,
-          ...bandStyle,
-        }}
-        animate={
-          gone
-            ? {
-              x: '114%',
-              y: '38%',
-              rotate: 16,
-              scaleX: 0.78,
-              scaleY: 0.9,
-              opacity: 0,
-            }
-            : untied
-              ? { x: '2%', y: '3%', rotate: -2, scaleX: 1, opacity: 1 }
-              : { x: 0, y: 0, rotate: 0, scaleX: 1, opacity: 1 }
-        }
-        transition={{
-          duration: reduce ? 0.25 : 0.85,
-          ease: SILK_IN_OUT,
-          opacity: { duration: reduce ? 0.2 : 0.5, ease: 'easeIn', delay: gone ? 0.12 : 0 },
-          delay: reduce ? 0 : 0.04,
-        }}
-      >
-        <span className="absolute inset-y-0 right-0 w-1.5 bg-gradient-to-l from-[#9e8455]/45 to-transparent" />
-      </motion.div>
+        {/* Right sash retracts smoothly around the right edge of the envelope */}
+        <motion.div
+          className="absolute origin-right border-y border-gold/30"
+          style={{
+            top: '38%',
+            right: 0,
+            width: '50.5%',
+            height: 'clamp(11px, 4.8%, 17px)',
+            willChange: 'transform, opacity',
+            ...bandStyle,
+          }}
+          animate={
+            gone
+              ? { scaleX: 0, opacity: 0, y: 2 }
+              : untied
+                ? { scaleX: 0.96, opacity: 0.95, y: 1 }
+                : { scaleX: 1, opacity: 1, y: 0 }
+          }
+          transition={{
+            duration: reduce ? 0.2 : gone ? 0.48 : 0.42,
+            ease: SILK,
+          }}
+        />
+      </div>
 
       {/* Silk Bow */}
       <div
@@ -829,16 +814,17 @@ function Ribbon({
       >
         <motion.div
           className="relative w-full"
+          style={{ willChange: 'transform, opacity' }}
           animate={
             gone
-              ? { opacity: 0, y: 24, rotate: -10, scale: 0.92 }
+              ? { opacity: 0, y: 14, scale: 0.88 }
               : untied
-                ? { opacity: 1, y: 3, rotate: 0, scale: 1.02 }
-                : { opacity: 1, y: 0, rotate: 0, scale: 1 }
+                ? { opacity: 1, y: 2, scale: 1 }
+                : { opacity: 1, y: 0, scale: 1 }
           }
           transition={{
-            duration: reduce ? 0.25 : 0.75,
-            ease: gone ? [0.4, 0.8, 0.6, 1] : EASE,
+            duration: reduce ? 0.18 : 0.46,
+            ease: EASE,
           }}
         >
           <RibbonBow
@@ -852,13 +838,14 @@ function Ribbon({
       <div
         className="pointer-events-none absolute"
         style={{
-          top: '62.5%',
+          top: '63.5%',
           left: '50%',
           width: 'clamp(52px, 20%, 96px)',
           aspectRatio: '1 / 1',
           transform: 'translate(-50%, -50%)',
         }}
       >
+        {/* soft golden pulse on idle */}
         <motion.div
           aria-hidden="true"
           className="absolute inset-[-24%] rounded-full"
@@ -871,48 +858,62 @@ function Ribbon({
           transition={{ duration: 4.2, repeat: untied ? 0 : Infinity, ease: 'easeInOut' }}
         />
 
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-[6%] rounded-full"
-          style={{
-            background:
-              'radial-gradient(closest-side, rgba(46,32,12,0.34), rgba(46,32,12,0.12) 58%, transparent 76%)',
-            filter: 'blur(6px)',
-            transform: 'translateY(7%) scale(1.02)',
-          }}
-          animate={{ opacity: sealBroken ? 0 : 1 }}
-          transition={{ duration: 0.4 }}
-        />
+        {/* seal contact shadow */}
+        {!sealBroken && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-[6%] rounded-full"
+            style={{
+              background:
+                'radial-gradient(closest-side, rgba(46,32,12,0.34), rgba(46,32,12,0.12) 58%, transparent 76%)',
+              transform: 'translateY(7%) scale(1.04)',
+            }}
+          />
+        )}
 
+        {/* intact / hairline-cracked seal (unmounts the instant it splits for crisp 60fps) */}
         {!sealBroken && (
           <motion.div
             className="absolute inset-0"
             style={{ willChange: 'transform' }}
-            animate={
-              sealCracked
-                ? { scale: [1, 0.96, 1.02] }
-                : { scale: 1 }
-            }
-            transition={{ duration: reduce ? 0.16 : 0.22, ease: EASE }}
+            animate={sealCracked ? { scale: [1, 0.95, 1.04] } : { scale: 1 }}
+            transition={{ duration: reduce ? 0.14 : 0.24, ease: EASE }}
           >
             <WaxSeal size="100%" className="h-full w-full" cracked={sealCracked} />
           </motion.div>
         )}
 
+        {/* brief warm golden flash along the crack */}
+        {sealCracked && !waxCleared && (
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(255,248,220,0.9) 0%, rgba(216,182,110,0.4) 45%, transparent 75%)',
+            }}
+            initial={{ scale: 0.4, opacity: 0.95 }}
+            animate={{ scale: 1.9, opacity: 0 }}
+            transition={{ duration: reduce ? 0.18 : 0.42, ease: 'easeOut' }}
+          />
+        )}
+
+        {/* split wax halves peeling apart & tumbling downward */}
         {sealBroken && !waxCleared && (
           <>
             <motion.div
               className="absolute inset-0"
               style={{
+                willChange: 'transform, opacity',
                 clipPath:
-                  'polygon(0 0, 50% 0, 46% 14%, 54% 28%, 47% 42%, 53% 56%, 46% 70%, 54% 84%, 50% 100%, 0 100%)',
+                  'polygon(0 0, 52% 0, 46% 18%, 55% 34%, 46% 52%, 54% 70%, 46% 86%, 51% 100%, 0 100%)',
               }}
-              initial={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
-              animate={{ x: '-30%', y: '20%', rotate: -28, scale: 0.92, opacity: 0 }}
+              initial={{ x: 0, y: 0, rotate: 0, scale: 1.02, opacity: 1 }}
+              animate={{ x: '-38%', y: '52%', rotate: -34, scale: 0.86, opacity: 0 }}
               transition={{
-                duration: reduce ? 0.25 : 0.78,
-                ease: SILK_IN_OUT,
-                opacity: { duration: reduce ? 0.2 : 0.34, delay: reduce ? 0 : 0.12 },
+                duration: reduce ? 0.22 : 0.68,
+                ease: SILK,
+                opacity: { duration: reduce ? 0.18 : 0.38, delay: reduce ? 0 : 0.22 },
               }}
             >
               <WaxSeal size="100%" className="h-full w-full" />
@@ -920,16 +921,17 @@ function Ribbon({
             <motion.div
               className="absolute inset-0"
               style={{
+                willChange: 'transform, opacity',
                 clipPath:
-                  'polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 54% 84%, 46% 70%, 53% 56%, 47% 42%, 54% 28%, 46% 14%)',
+                  'polygon(52% 0, 100% 0, 100% 100%, 51% 100%, 46% 86%, 54% 70%, 46% 52%, 55% 34%, 46% 18%)',
               }}
-              initial={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
-              animate={{ x: '30%', y: '20%', rotate: 28, scale: 0.92, opacity: 0 }}
+              initial={{ x: 0, y: 0, rotate: 0, scale: 1.02, opacity: 1 }}
+              animate={{ x: '38%', y: '52%', rotate: 34, scale: 0.86, opacity: 0 }}
               transition={{
-                duration: reduce ? 0.25 : 0.78,
-                ease: SILK_IN_OUT,
-                opacity: { duration: reduce ? 0.2 : 0.34, delay: reduce ? 0 : 0.14 },
-                delay: reduce ? 0 : 0.04,
+                duration: reduce ? 0.22 : 0.68,
+                ease: SILK,
+                opacity: { duration: reduce ? 0.18 : 0.38, delay: reduce ? 0 : 0.24 },
+                delay: reduce ? 0 : 0.03,
               }}
             >
               <WaxSeal size="100%" className="h-full w-full" />
@@ -985,7 +987,7 @@ function PetalBurst() {
             rotate: p.r,
           }}
           transition={{
-            duration: 3.2,
+            duration: 3.0,
             ease: 'easeOut',
             delay: p.d,
             times: [0, 0.32, 1],
@@ -1009,7 +1011,7 @@ function PetalBurst() {
             scale: [0.4, 1.2, 0.5],
           }}
           transition={{
-            duration: 2.2,
+            duration: 2.0,
             ease: 'easeOut',
             delay: s.d,
             times: [0, 0.3, 1],
