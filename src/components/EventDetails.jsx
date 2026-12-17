@@ -1,0 +1,209 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { CalendarCheck, CalendarDays, CalendarPlus, Clock, ExternalLink, HeartHandshake, MapPin, Navigation } from 'lucide-react'
+import { mapsDirections, mapsEmbed, mapsUrl, wedding } from '../data/wedding'
+import { downloadWeddingCalendar } from '../utils/calendar'
+import { CornerCurl, Divider, Flourish } from './Ornaments'
+import { Reveal } from './Reveal'
+
+const EASE = [0.22, 1, 0.36, 1]
+
+const details = [
+  {
+    icon: CalendarDays,
+    label: 'The Day',
+    value: '17 January 2027',
+    sub: wedding.date.weekday,
+  },
+  {
+    icon: MapPin,
+    label: 'The Venue',
+    value: wedding.venue.name,
+    sub: 'Kottakkal, Kerala',
+  },
+  {
+    icon: HeartHandshake,
+    label: 'Nikkah',
+    value: wedding.time.nikkah,
+    sub: 'Indian Standard Time',
+  },
+  {
+    icon: Clock,
+    label: 'Wedding Ceremony',
+    value: wedding.time.ceremony,
+    sub: 'Indian Standard Time',
+  },
+]
+
+/**
+ * SECTION 4 — event details & venue map on a warm ivory band.
+ */
+export default function EventDetails() {
+  const [saved, setSaved] = useState(false)
+  const onSaveDate = () => {
+    downloadWeddingCalendar()
+    setSaved(true)
+    window.setTimeout(() => setSaved(false), 2600)
+  }
+
+  return (
+    <section
+      id="details"
+      aria-labelledby="details-title"
+      className="paper-ivory relative isolate overflow-hidden px-4 py-24 text-darkOlive sm:py-32"
+    >
+      {/* top & bottom gold hairlines */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/45" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/45" />
+
+      {/* lush bespoke rose & jasmine corner sprays */}
+      <img
+        src="/media/floral-bouquet-corner.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute -bottom-3 -right-4 w-[38vw] max-w-[13.5rem] rotate-180 opacity-75 sm:-bottom-4 sm:-right-4 sm:w-[19vw] sm:max-w-[15rem] sm:opacity-85"
+      />
+      <img
+        src="/media/floral-bouquet-corner.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute -left-4 -top-4 w-[38vw] max-w-[13.5rem] opacity-70 sm:-left-4 sm:-top-4 sm:w-[19vw] sm:max-w-[15rem] sm:opacity-85"
+      />
+      <img
+        src="/media/floral-arch-crown.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute left-1/2 top-[16%] w-[82vw] max-w-[34rem] -translate-x-1/2 opacity-[0.12] sm:top-[12%] sm:w-[40vw]"
+      />
+
+      <div className="relative mx-auto w-full max-w-[54rem]">
+        <Reveal className="flex flex-col items-center text-center">
+          <p className="eyebrow text-goldMuted">{wedding.texts.detailsTitle}</p>
+          <h2
+            id="details-title"
+            className="mt-4 font-serif font-light leading-tight text-darkOlive"
+            style={{ fontSize: 'clamp(1.55rem, 5.8vw, 2.38rem)', letterSpacing: '0.05em' }}
+          >
+            Sifna <span className="italic text-goldMuted">&amp;</span> Mohammed Fazil
+          </h2>
+          <p className="mt-2 font-serif text-[clamp(0.84rem,3vw,0.98rem)] italic text-darkOlive/60">
+            {wedding.brideParents} · {wedding.groomParents}
+          </p>
+          <Flourish className="mt-5 h-3 w-[10rem] text-gold" />
+        </Reveal>
+
+        <div className="mx-auto mt-12 grid max-w-[38rem] gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
+          {details.map((d, i) => (
+            <Reveal key={d.label} delay={0.1 + i * 0.1} y={24}>
+              <motion.div
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.55, ease: EASE }}
+                className="group relative flex h-full flex-col items-center border border-gold/40 bg-white/35 px-4 py-7 text-center shadow-[0_14px_34px_-24px_rgba(38,28,12,0.45)] backdrop-blur-[1px] transition-all duration-500 hover:border-gold/80 hover:bg-white/50 hover:shadow-[0_22px_42px_-24px_rgba(168,138,83,0.45)]"
+              >
+                <CornerCurl className="absolute left-1 top-1 h-5 w-5 text-gold/50 transition-colors duration-300 group-hover:text-gold" />
+                <CornerCurl className="absolute bottom-1 right-1 h-5 w-5 text-gold/50 [transform:scale(-1)] transition-colors duration-300 group-hover:text-gold" />
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 ring-1 ring-gold/30 transition-all duration-500 group-hover:scale-110 group-hover:bg-gold/15 group-hover:ring-gold/55">
+                  <d.icon
+                    className="h-[1.15rem] w-[1.15rem] text-goldMuted"
+                    strokeWidth={1.3}
+                    aria-hidden="true"
+                  />
+                </span>
+                <p className="eyebrow mt-4 text-goldMuted">{d.label}</p>
+                <p
+                  className="mt-2.5 font-display leading-snug text-darkOlive"
+                  style={{ fontSize: 'clamp(0.95rem, 3.4vw, 1.08rem)', letterSpacing: '0.06em' }}
+                >
+                  {d.value}
+                </p>
+                <p className="mt-1.5 font-sans text-[0.55rem] uppercase tracking-[0.22em] text-darkOlive/55">
+                  {d.sub}
+                </p>
+              </motion.div>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* live map */}
+        <Reveal delay={0.42} className="mt-12 w-full">
+          <div className="mx-auto w-full max-w-[35rem]">
+            <div className="relative border border-gold/45 bg-white/40 p-[7px] shadow-[0_22px_48px_-30px_rgba(38,28,12,0.72)]">
+              <div className="relative overflow-hidden bg-[#e8e0d0]">
+                <iframe
+                  src={mapsEmbed}
+                  title={`Map showing the location of ${wedding.venue.name} in Kottakkal, Kerala`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="block h-[230px] w-full border-0 sm:h-[270px]"
+                  style={{ filter: 'saturate(0.76) sepia(0.06) contrast(1.03)' }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 border border-darkOlive/10"
+                />
+              </div>
+
+              <div className="flex items-start justify-between gap-3 px-2 pb-1.5 pt-3.5 text-left">
+                <div>
+                  <p className="flex items-center gap-1.5 font-sans text-[0.52rem] uppercase tracking-[0.24em] text-darkOlive/70">
+                    <MapPin className="h-3 w-3 shrink-0 text-goldMuted" strokeWidth={1.5} aria-hidden="true" />
+                    {wedding.venue.nameDisplay}
+                  </p>
+                  <p className="mt-1.5 pl-[1.1rem] font-sans text-[0.56rem] font-light leading-[1.7] tracking-[0.12em] text-darkOlive/55">
+                    {wedding.venue.oneLine}
+                  </p>
+                </div>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 font-sans text-[0.52rem] uppercase tracking-[0.22em] text-darkOlive/75 underline decoration-gold/55 decoration-1 underline-offset-4 transition-colors duration-300 hover:text-darkOlive"
+                >
+                  Open in Maps
+                  <ExternalLink className="h-2.5 w-2.5" strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-3.5">
+              <a
+                href={mapsDirections}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold btn-gold-ink w-full max-w-[16.5rem] sm:w-auto sm:min-w-[14rem]"
+                aria-label={`Get directions to ${wedding.venue.name}, Kottakkal, Kerala — opens Google Maps`}
+              >
+                <Navigation className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
+                <span className="relative z-10">{wedding.texts.directions}</span>
+              </a>
+              <button
+                type="button"
+                onClick={onSaveDate}
+                className="btn-gold btn-gold-ink w-full max-w-[16.5rem] sm:w-auto sm:min-w-[13.5rem]"
+              >
+                {saved ? (
+                  <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                ) : (
+                  <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
+                )}
+                <span className="relative z-10">{saved ? 'Saved to Calendar' : wedding.texts.saveDate}</span>
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.54} className="mt-11 flex justify-center">
+          <Divider max="max-w-[8rem]" color="rgba(52,58,43,0.28)" />
+        </Reveal>
+      </div>
+    </section>
+  )
+}
