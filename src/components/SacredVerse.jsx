@@ -15,7 +15,7 @@ export default function SacredVerse() {
   return (
     <section
       aria-label="Quranic verse on marriage"
-      className="relative isolate px-4 pb-2 pt-8 sm:pb-3 sm:pt-12"
+      className="relative isolate px-4 pb-0 pt-8 sm:pb-2 sm:pt-12"
     >
       {/* ambient radial candlelight & flanking botanicals (seamless over continuous paper) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
