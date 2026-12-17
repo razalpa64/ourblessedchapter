@@ -65,7 +65,7 @@ export default function EventDetails() {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute -bottom-3 -right-4 w-[38vw] max-w-[13.5rem] rotate-180 opacity-75 sm:-bottom-4 sm:-right-4 sm:w-[19vw] sm:max-w-[15rem] sm:opacity-85"
+        className="pointer-events-none absolute bottom-0 right-0 w-[min(34vw,9rem)] rotate-180 opacity-60 sm:bottom-0 sm:right-0 sm:w-[min(19vw,12rem)] sm:opacity-75"
       />
       <img
         src="/media/floral-bouquet-corner.png"
@@ -73,7 +73,7 @@ export default function EventDetails() {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute -left-4 -top-4 w-[38vw] max-w-[13.5rem] opacity-70 sm:-left-4 sm:-top-4 sm:w-[19vw] sm:max-w-[15rem] sm:opacity-85"
+        className="pointer-events-none absolute left-0 top-0 w-[min(34vw,9rem)] opacity-55 sm:left-0 sm:top-0 sm:w-[min(19vw,12rem)] sm:opacity-75"
       />
       <img
         src="/media/floral-arch-crown.png"
