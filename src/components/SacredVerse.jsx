@@ -15,7 +15,7 @@ export default function SacredVerse() {
   return (
     <section
       aria-label="Quranic verse on marriage"
-      className="relative isolate px-4 py-8 sm:py-12"
+      className="relative isolate px-4 pb-2 pt-8 sm:pb-3 sm:pt-12"
     >
       {/* ambient radial candlelight & flanking botanicals (seamless over continuous paper) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -31,12 +31,6 @@ export default function SacredVerse() {
           alt=""
           loading="lazy"
           className="absolute -left-[8%] top-[8%] w-[48vw] max-w-[290px] opacity-[0.36] sm:-left-[2%] sm:w-[21vw]"
-        />
-        <img
-          src="/media/floral-garland-dark.png"
-          alt=""
-          loading="lazy"
-          className="absolute -right-[8%] bottom-[8%] w-[48vw] max-w-[290px] rotate-180 opacity-[0.36] sm:-right-[2%] sm:w-[21vw]"
         />
       </div>
 
