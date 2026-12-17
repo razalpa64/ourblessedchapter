@@ -50,8 +50,26 @@ export default function EventDetails() {
     <section
       id="details"
       aria-labelledby="details-title"
-      className="paper-ivory relative isolate z-10 overflow-hidden px-4 py-24 text-darkOlive sm:py-32"
+      className="paper-ivory relative isolate z-10 overflow-hidden px-4 py-24 text-darkOlive shadow-[0_-24px_50px_-22px_rgba(0,0,0,0.55),0_24px_50px_-22px_rgba(0,0,0,0.55)] sm:py-32"
     >
+      {/* lush bespoke rose & jasmine corner sprays */}
+      <img
+        src="/media/floral-bouquet-corner.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute bottom-[7%] right-0 w-[min(42vw,12rem)] rotate-180 opacity-60 sm:bottom-[6%] sm:right-0 sm:w-[min(23vw,15rem)] sm:opacity-75"
+      />
+      <img
+        src="/media/floral-bouquet-corner.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute left-0 top-0 w-[min(34vw,9rem)] opacity-55 sm:left-0 sm:top-0 sm:w-[min(19vw,12rem)] sm:opacity-75"
+      />
+
       {/* top & bottom double gold cardstock seams */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/55" />
       <div aria-hidden="true" className="absolute inset-x-0 top-[4px] h-px bg-gold/20" />
