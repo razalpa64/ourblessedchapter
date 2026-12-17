@@ -62,9 +62,11 @@ export default function App() {
               <Countdown />
             </RevealGate>
           </div>
+          <div aria-hidden="true" className="h-10 bg-gradient-to-b from-[#1c2b22] to-[#f3ebdd]" />
           <RevealGate active={revealed}>
             <EventDetails />
           </RevealGate>
+          <div aria-hidden="true" className="h-10 bg-gradient-to-b from-[#f3ebdd] to-[#1c2b22]" />
         </main>
 
         <RevealGate active={revealed}>
