@@ -108,9 +108,6 @@ export default function EventDetails() {
           >
             Sifna <span className="italic text-goldMuted">&amp;</span> Mohammed Fazil
           </h2>
-          <p className="mt-2 font-serif text-[clamp(0.84rem,3vw,0.98rem)] italic text-darkOlive/60">
-            {wedding.brideParents} · {wedding.groomParents}
-          </p>
           <Flourish className="mt-5 h-3 w-[10rem] text-gold" />
         </Reveal>
 

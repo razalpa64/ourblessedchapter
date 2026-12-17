@@ -18,7 +18,7 @@ export function downloadWeddingCalendar() {
     'DTSTART:20270117T033000Z',
     'DURATION:PT4H',
     `SUMMARY:Wedding of ${wedding.bride} & ${wedding.groom}`,
-    `DESCRIPTION:Nikkah: ${wedding.time.nikkah} | Wedding Ceremony: ${wedding.time.ceremony} — ${wedding.bride} (${wedding.brideParents}) & ${wedding.groom} (${wedding.groomParents})`,
+    `DESCRIPTION:Nikkah: ${wedding.time.nikkah} | Wedding Ceremony: ${wedding.time.ceremony} — ${wedding.bride} & ${wedding.groom}`,
     `LOCATION:${wedding.venue.name}, ${wedding.venue.oneLine}`,
     'STATUS:CONFIRMED',
     'END:VEVENT',

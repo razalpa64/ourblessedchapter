@@ -294,8 +294,8 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
       </motion.div>
 
       <span className="sr-only">
-        An invitation from Sifna K, {wedding.brideParents}, and Mohammed Fazil,{' '}
-        {wedding.groomParents}. Activate “Open the wedding invitation” to reveal it.
+        An invitation from Sifna K and Mohammed Fazil. Activate “Open the wedding
+        invitation” to reveal it.
       </span>
     </motion.div>
   )

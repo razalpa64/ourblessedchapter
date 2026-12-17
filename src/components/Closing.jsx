@@ -84,9 +84,6 @@ export default function Closing({ onReplay }) {
           >
             {wedding.brideDisplay}
           </p>
-          <p className="mt-1 font-serif text-[0.86rem] italic text-champagne/65">
-            {wedding.brideParents}
-          </p>
 
           <p className="my-2.5 font-serif text-[0.95rem] italic text-gold">&amp;</p>
 
@@ -95,9 +92,6 @@ export default function Closing({ onReplay }) {
             style={{ fontSize: 'clamp(1.04rem, 4.2vw, 1.42rem)', letterSpacing: '0.18em' }}
           >
             {wedding.groomDisplay}
-          </p>
-          <p className="mt-1 font-serif text-[0.86rem] italic text-champagne/65">
-            {wedding.groomParents}
           </p>
         </Reveal>
 
