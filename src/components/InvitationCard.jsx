@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { CalendarCheck, CalendarPlus, MapPin } from 'lucide-react'
 import { wedding } from '../data/wedding'
 import { downloadWeddingCalendar } from '../utils/calendar'
-import { Divider, Flourish, Monogram, Motif, VineEdge } from './Ornaments'
+import { CornerCurl, Divider, Flourish, Monogram, Motif, Sprig, VineEdge } from './Ornaments'
 import { Reveal, RevealGate } from './Reveal'
 import Petals from './Petals'
 import GoldMotes from './GoldMotes'
@@ -172,6 +172,14 @@ export default function InvitationCard({ revealed }) {
               className="pointer-events-none absolute inset-x-0 top-[0.8rem] mx-auto w-[84%] max-w-[28.5rem] sm:top-[1.1rem]"
             />
 
+            {/* subtle watermarked botanical wreath behind couple names */}
+            <img
+              src="/media/floral-wreath-gold.webp"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-[23%] mx-auto w-[84%] max-w-[27rem] opacity-[0.075] mix-blend-multiply"
+            />
+
             <div className="relative flex flex-col items-center text-center">
               {/* ABOVE-THE-FOLD REVEAL (eager when letter opens) */}
               <RevealGate active={revealed} eager>
@@ -269,7 +277,12 @@ export default function InvitationCard({ revealed }) {
 
                 {/* ——— date & schedule architectural plaque ——— */}
                 <Reveal delay={0.56} y={14} className="mt-6 w-full">
-                  <div className="mx-auto max-w-[26.5rem] border-y border-gold/30 py-4">
+                  <div className="relative mx-auto max-w-[26.5rem] border border-gold/35 bg-white/35 px-2.5 py-4 shadow-[inset_0_0_24px_rgba(182,154,96,0.08)] sm:px-5">
+                    <CornerCurl className="pointer-events-none absolute left-1 top-1 h-4 w-4 text-gold/45" />
+                    <CornerCurl className="pointer-events-none absolute right-1 top-1 h-4 w-4 text-gold/45 [transform:scaleX(-1)]" />
+                    <CornerCurl className="pointer-events-none absolute bottom-1 left-1 h-4 w-4 text-gold/45 [transform:scaleY(-1)]" />
+                    <CornerCurl className="pointer-events-none absolute bottom-1 right-1 h-4 w-4 text-gold/45 [transform:scale(-1)]" />
+
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center">
                       <div className="whitespace-nowrap pr-2 text-right sm:pr-3">
                         <p className="eyebrow text-darkOlive/70">{wedding.date.weekdayDisplay}</p>
@@ -297,16 +310,16 @@ export default function InvitationCard({ revealed }) {
                     </div>
 
                     {/* Nikkah & Wedding Ceremony times */}
-                    <div className="mt-4 grid grid-cols-2 divide-x divide-gold/25 border-t border-gold/20 pt-3.5">
+                    <div className="mt-4 grid grid-cols-2 divide-x divide-gold/25 border-t border-gold/25 pt-3.5">
                       <div className="px-2 text-center">
                         <p className="eyebrow text-goldMuted">Nikkah</p>
-                        <p className="mt-1 font-serif text-[clamp(0.84rem,3vw,0.96rem)] italic text-darkOlive/80">
+                        <p className="mt-1 font-serif text-[clamp(0.84rem,3vw,0.96rem)] italic text-darkOlive/85">
                           {wedding.time.nikkah}
                         </p>
                       </div>
                       <div className="px-2 text-center">
                         <p className="eyebrow text-goldMuted">Wedding Ceremony</p>
-                        <p className="mt-1 font-serif text-[clamp(0.84rem,3vw,0.96rem)] italic text-darkOlive/80">
+                        <p className="mt-1 font-serif text-[clamp(0.84rem,3vw,0.96rem)] italic text-darkOlive/85">
                           {wedding.time.ceremony}
                         </p>
                       </div>
@@ -318,8 +331,12 @@ export default function InvitationCard({ revealed }) {
               {/* SCROLL-TRIGGERED LOWER LETTER (cinematic reveal as guest scrolls on mobile & desktop) */}
               <RevealGate active={revealed} eager={false}>
                 {/* ——— venue ——— */}
-                <Reveal delay={0.05} y={16} amount={0.25} className="mt-7 w-full">
-                  <p className="eyebrow text-goldMuted">{wedding.texts.venueLabel}</p>
+                <Reveal delay={0.05} y={16} amount={0.18} className="mt-8 w-full">
+                  <div className="flex items-center justify-center gap-2.5">
+                    <Sprig className="h-3.5 w-6 text-gold/65" strokeWidth={0.9} />
+                    <p className="eyebrow text-goldMuted">{wedding.texts.venueLabel}</p>
+                    <Sprig className="h-3.5 w-6 text-gold/65" strokeWidth={0.9} flip />
+                  </div>
                   <p
                     className="mt-2.5 font-display tracking-[0.14em] text-darkOlive"
                     style={{ fontSize: 'clamp(0.95rem, 3.6vw, 1.15rem)' }}

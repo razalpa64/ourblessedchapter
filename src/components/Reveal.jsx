@@ -3,10 +3,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-/**
- * Holds back the first section's reveals until the envelope has been opened,
- * so the card assembles itself in front of the guest instead of behind the seal.
- */
 const GateContext = createContext({ active: true, eager: false })
 
 export function RevealGate({ active = true, eager = false, children }) {
@@ -16,16 +12,16 @@ export function RevealGate({ active = true, eager = false, children }) {
 }
 
 /**
- * Scroll-triggered reveal. Slow, soft, and disabled for reduced-motion users.
+ * 60fps GPU-composited cinematic reveal (opacity + translate + micro-scale).
  */
 export function Reveal({
   children,
   delay = 0,
-  y = 26,
-  duration = 1.05,
-  blur = 5,
+  y = 22,
+  scale = 0.98,
+  duration = 0.95,
   className = '',
-  amount = 0.35,
+  amount = 0.18,
   as = 'div',
 }) {
   const reduce = useReducedMotion()
@@ -40,20 +36,19 @@ export function Reveal({
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y, filter: `blur(${blur}px)` }}
-      animate={eager && gate ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
-      whileInView={!eager && gate ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
-      viewport={{ once: true, amount, margin: '0px 0px -8% 0px' }}
+      initial={{ opacity: 0, y, scale }}
+      animate={eager && gate ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      whileInView={!eager && gate ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      viewport={{ once: true, amount, margin: '0px 0px -4% 0px' }}
       transition={{ duration, ease: EASE, delay }}
-      style={gate ? undefined : { opacity: 0 }}
+      style={gate ? { willChange: 'transform, opacity' } : { opacity: 0 }}
     >
       {children}
     </MotionTag>
   )
 }
 
-/** Simple fade for decorative layers that should never draw attention. */
-export function FadeIn({ children, delay = 0, duration = 1.6, className = '', ...rest }) {
+export function FadeIn({ children, delay = 0, duration = 1.4, className = '', ...rest }) {
   const reduce = useReducedMotion()
   return (
     <motion.div

@@ -2,27 +2,30 @@ import { useMemo } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
 /**
- * Soft warm golden light motes drifting like ambient candlelight.
- * Pure CSS transform/opacity for zero main-thread overhead.
+ * Multi-depth warm golden bokeh & candlelight motes.
+ * GPU-composited transform + opacity only.
  */
-export default function GoldMotes({ count = 14, className = '' }) {
+export default function GoldMotes({ count = 16, className = '' }) {
   const reduce = useReducedMotion()
 
   const motes = useMemo(() => {
-    let seed = 37
+    let seed = 41
     const rand = () => {
       seed = (seed * 9301 + 49297) % 233280
       return seed / 233280
     }
-    return Array.from({ length: count }, (_, i) => ({
-      id: i,
-      left: 4 + rand() * 92,
-      top: 6 + rand() * 88,
-      size: 2 + rand() * 3.5,
-      duration: 7 + rand() * 9,
-      delay: -rand() * 12,
-      blur: rand() > 0.55 ? 1 : 0,
-    }))
+    return Array.from({ length: count }, (_, i) => {
+      const bokeh = rand() > 0.72
+      return {
+        id: i,
+        left: 3 + rand() * 94,
+        top: 5 + rand() * 90,
+        size: bokeh ? 7 + rand() * 7 : 2.2 + rand() * 3.2,
+        duration: 7 + rand() * 8,
+        delay: -rand() * 12,
+        bokeh,
+      }
+    })
   }, [count])
 
   if (reduce) return null
@@ -41,10 +44,11 @@ export default function GoldMotes({ count = 14, className = '' }) {
             top: `${m.top}%`,
             width: m.size,
             height: m.size,
-            background:
-              'radial-gradient(circle, rgba(255,244,214,0.95) 0%, rgba(212,178,108,0.55) 55%, transparent 100%)',
-            boxShadow: '0 0 8px rgba(226,196,132,0.55)',
-            filter: m.blur ? `blur(${m.blur}px)` : undefined,
+            background: m.bokeh
+              ? 'radial-gradient(circle, rgba(242,216,158,0.34) 0%, rgba(198,164,96,0.12) 55%, transparent 100%)'
+              : 'radial-gradient(circle, rgba(255,246,220,0.95) 0%, rgba(214,178,108,0.58) 55%, transparent 100%)',
+            boxShadow: m.bokeh ? undefined : '0 0 10px rgba(226,196,132,0.6)',
+            filter: m.bokeh ? 'blur(2px)' : undefined,
             animation: `mote ${m.duration}s ease-in-out ${m.delay}s infinite`,
             willChange: 'transform, opacity',
           }}

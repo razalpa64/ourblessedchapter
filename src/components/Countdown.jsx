@@ -140,17 +140,16 @@ export default function Countdown() {
                   initial={false}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.8, ease: EASE }}
-                  className="grid grid-cols-4"
+                  className="grid grid-cols-4 gap-2 sm:gap-4"
                 >
-                  {units.map((u, i) => (
+                  {units.map((u) => (
                     <div
                       key={u.label}
-                      className={`relative flex flex-col items-center py-1 ${
-                        i > 0 ? 'border-l border-gold/20' : ''
-                      }`}
+                      className="relative flex flex-col items-center border border-gold/25 bg-black/20 px-1 py-4 shadow-[inset_0_0_20px_rgba(182,154,96,0.06)] sm:py-6"
+                      style={{ borderRadius: '999px 999px 6px 6px' }}
                     >
                       <Digit value={u.value} pad={u.pad} reduced={reduce} />
-                      <span className="mt-2.5 font-sans text-[0.52rem] uppercase tracking-[0.16em] text-champagne/70 sm:mt-3 sm:text-[0.58rem] sm:tracking-[0.3em]">
+                      <span className="mt-2.5 font-sans text-[0.5rem] uppercase tracking-[0.14em] text-champagne/72 sm:mt-3 sm:text-[0.58rem] sm:tracking-[0.28em]">
                         {u.label}
                       </span>
                     </div>

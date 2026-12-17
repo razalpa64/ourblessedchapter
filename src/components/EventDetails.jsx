@@ -81,6 +81,22 @@ export default function EventDetails() {
         decoding="async"
         className="pointer-events-none absolute left-1/2 top-[16%] w-[82vw] max-w-[34rem] -translate-x-1/2 opacity-[0.12] sm:top-[12%] sm:w-[40vw]"
       />
+      <img
+        src="/media/floral-jasmine-gold.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute -left-8 top-[44%] hidden w-[14vw] max-w-[11rem] opacity-40 mix-blend-multiply sm:block"
+      />
+      <img
+        src="/media/floral-jasmine-gold.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute -right-8 top-[42%] hidden w-[14vw] max-w-[11rem] scale-x-[-1] opacity-40 mix-blend-multiply sm:block"
+      />
 
       <div className="relative mx-auto w-full max-w-[54rem]">
         <Reveal className="flex flex-col items-center text-center">
@@ -104,8 +120,9 @@ export default function EventDetails() {
               <motion.div
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.55, ease: EASE }}
-                className="group relative flex h-full flex-col items-center border border-gold/40 bg-white/35 px-4 py-7 text-center shadow-[0_14px_34px_-24px_rgba(38,28,12,0.45)] backdrop-blur-[1px] transition-all duration-500 hover:border-gold/80 hover:bg-white/50 hover:shadow-[0_22px_42px_-24px_rgba(168,138,83,0.45)]"
+                className="group relative flex h-full flex-col items-center border border-gold/45 bg-gradient-to-b from-white/55 to-white/25 px-4 py-7 text-center shadow-[0_16px_36px_-24px_rgba(38,28,12,0.45)] backdrop-blur-[1px] transition-all duration-500 hover:border-gold/85 hover:from-white/70 hover:shadow-[0_24px_46px_-24px_rgba(168,138,83,0.48)]"
               >
+                <span aria-hidden="true" className="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-gold/55 to-transparent transition-opacity duration-500 group-hover:via-gold" />
                 <CornerCurl className="absolute left-1 top-1 h-5 w-5 text-gold/50 transition-colors duration-300 group-hover:text-gold" />
                 <CornerCurl className="absolute bottom-1 right-1 h-5 w-5 text-gold/50 [transform:scale(-1)] transition-colors duration-300 group-hover:text-gold" />
 
@@ -134,7 +151,12 @@ export default function EventDetails() {
         {/* live map */}
         <Reveal delay={0.42} className="mt-12 w-full">
           <div className="mx-auto w-full max-w-[35rem]">
-            <div className="relative border border-gold/45 bg-white/40 p-[7px] shadow-[0_22px_48px_-30px_rgba(38,28,12,0.72)]">
+            <div className="relative border border-gold/45 bg-white/45 p-2 shadow-[0_24px_52px_-30px_rgba(38,28,12,0.72)] sm:p-2.5">
+              <CornerCurl className="pointer-events-none absolute -left-[2px] -top-[2px] h-6 w-6 text-gold/60" />
+              <CornerCurl className="pointer-events-none absolute -right-[2px] -top-[2px] h-6 w-6 text-gold/60 [transform:scaleX(-1)]" />
+              <CornerCurl className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-6 w-6 text-gold/60 [transform:scaleY(-1)]" />
+              <CornerCurl className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-6 w-6 text-gold/60 [transform:scale(-1)]" />
+
               <div className="relative overflow-hidden bg-[#e8e0d0]">
                 <iframe
                   src={mapsEmbed}
