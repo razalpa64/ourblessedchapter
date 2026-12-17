@@ -18,7 +18,7 @@ export default function Closing({ onReplay }) {
       className="paper-green relative isolate overflow-hidden px-4 py-16 sm:py-24"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_20%,rgba(88,110,86,0.24),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_50%,rgba(182,154,96,0.11),transparent_72%)]" />
         <img
           src="/media/floral-wreath-light.webp"
           alt=""

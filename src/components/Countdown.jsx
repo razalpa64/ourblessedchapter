@@ -60,33 +60,32 @@ export default function Countdown() {
       ref={ref}
       id="countdown"
       aria-labelledby="countdown-title"
-      className="paper-green relative isolate overflow-hidden px-4 py-24 sm:py-32"
+      className="relative isolate px-4 pb-20 pt-14 sm:pb-28 sm:pt-20"
     >
-      {/* atmosphere */}
+      {/* atmosphere (seamless over continuous paper — no top/bottom edge jumps) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(96,118,92,0.22),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_50%,rgba(182,154,96,0.1),transparent_74%)]" />
         <motion.img
           src="/media/floral-wreath-light.webp"
           alt=""
           loading="lazy"
           style={{ y: driftA }}
-          className="absolute left-1/2 top-[46%] w-[136vw] max-w-[720px] -translate-x-1/2 -translate-y-1/2 opacity-[0.13] sm:w-[52vw] sm:max-w-[600px]"
+          className="absolute left-1/2 top-[46%] w-[132vw] max-w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-[0.12] sm:w-[50vw] sm:max-w-[580px]"
         />
         <motion.img
           src="/media/floral-garland-dark.png"
           alt=""
           loading="lazy"
           style={{ y: driftB, rotate: 90 }}
-          className="absolute -right-[8%] top-[2%] w-[56vw] max-w-[340px] opacity-[0.42] sm:-right-[2%] sm:w-[23vw]"
+          className="absolute -right-[8%] top-[8%] w-[52vw] max-w-[320px] opacity-[0.38] sm:-right-[2%] sm:w-[22vw]"
         />
         <motion.img
           src="/media/floral-garland-dark.png"
           alt=""
           loading="lazy"
           style={{ y: driftA, rotate: -90 }}
-          className="absolute -bottom-[2%] -left-[8%] w-[56vw] max-w-[340px] opacity-[0.4] sm:-left-[2%] sm:w-[23vw]"
+          className="absolute -left-[8%] bottom-[8%] w-[52vw] max-w-[320px] opacity-[0.36] sm:-left-[2%] sm:w-[22vw]"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,transparent_40%,rgba(8,14,10,0.52)_100%)]" />
       </div>
 
       <GoldMotes count={12} />

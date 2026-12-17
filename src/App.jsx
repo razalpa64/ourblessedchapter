@@ -55,10 +55,14 @@ export default function App() {
 
       <div inert={sceneVisible || undefined} aria-hidden={sceneVisible ? 'true' : undefined}>
         <main>
-          <InvitationCard revealed={revealed} />
+          <div className="paper-green relative isolate overflow-x-clip">
+            <InvitationCard revealed={revealed} />
+            <RevealGate active={revealed}>
+              <SacredVerse />
+              <Countdown />
+            </RevealGate>
+          </div>
           <RevealGate active={revealed}>
-            <SacredVerse />
-            <Countdown />
             <EventDetails />
           </RevealGate>
         </main>

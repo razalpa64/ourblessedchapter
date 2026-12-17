@@ -41,10 +41,10 @@ export default function InvitationCard({ revealed }) {
       id="invitation"
       tabIndex={-1}
       aria-labelledby="invitation-title"
-      className="paper-green relative isolate overflow-x-clip px-4 pb-16 pt-12 outline-none sm:px-8 sm:pb-24 sm:pt-20"
+      className="relative isolate px-4 pb-12 pt-12 outline-none sm:px-8 sm:pb-16 sm:pt-20"
     >
-      {/* backdrop botanicals & warm candlelight */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      {/* backdrop botanicals & warm candlelight (no edge-clipped gradients) */}
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <motion.img
           src="/media/floral-wreath-light.webp"
           alt=""
@@ -69,8 +69,7 @@ export default function InvitationCard({ revealed }) {
           style={{ y: drift3, rotate: spin }}
           className="absolute left-[6%] top-[6%] w-[28vw] max-w-[160px] opacity-[0.10] sm:left-[10%] sm:w-[11vw]"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(140%_70%_at_50%_-10%,rgba(90,115,86,0.28),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(100%_60%_at_50%_110%,rgba(0,0,0,0.45),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(75%_45%_at_50%_28%,rgba(182,154,96,0.08),transparent_72%)]" />
       </div>
 
       <GoldMotes count={16} />

@@ -15,28 +15,28 @@ export default function SacredVerse() {
   return (
     <section
       aria-label="Quranic verse on marriage"
-      className="paper-green relative isolate overflow-hidden px-4 py-20 sm:py-28"
+      className="relative isolate px-4 py-14 sm:py-20"
     >
-      {/* ambient radial candlelight & flanking botanicals */}
+      {/* ambient radial candlelight & flanking botanicals (seamless over continuous paper) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_50%,rgba(182,154,96,0.14),transparent_72%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_50%,rgba(182,154,96,0.12),transparent_72%)]" />
         <img
           src="/media/floral-wreath-light.webp"
           alt=""
           loading="lazy"
-          className="absolute inset-x-0 top-1/2 mx-auto w-[125vw] max-w-[660px] -translate-y-1/2 opacity-[0.11] sm:w-[48vw]"
+          className="absolute inset-x-0 top-1/2 mx-auto w-[120vw] max-w-[640px] -translate-y-1/2 opacity-[0.10] sm:w-[46vw]"
         />
         <img
           src="/media/floral-garland-dark.png"
           alt=""
           loading="lazy"
-          className="absolute -left-[8%] top-[6%] w-[52vw] max-w-[300px] opacity-[0.38] sm:-left-[2%] sm:w-[22vw]"
+          className="absolute -left-[8%] top-[8%] w-[48vw] max-w-[290px] opacity-[0.36] sm:-left-[2%] sm:w-[21vw]"
         />
         <img
           src="/media/floral-garland-dark.png"
           alt=""
           loading="lazy"
-          className="absolute -bottom-[6%] -right-[8%] w-[52vw] max-w-[300px] rotate-180 opacity-[0.36] sm:-right-[2%] sm:w-[22vw]"
+          className="absolute -right-[8%] bottom-[8%] w-[48vw] max-w-[290px] rotate-180 opacity-[0.36] sm:-right-[2%] sm:w-[21vw]"
         />
       </div>
 

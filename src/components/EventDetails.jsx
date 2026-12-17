@@ -50,11 +50,13 @@ export default function EventDetails() {
     <section
       id="details"
       aria-labelledby="details-title"
-      className="paper-ivory relative isolate overflow-hidden px-4 py-24 text-darkOlive sm:py-32"
+      className="paper-ivory relative isolate z-10 overflow-hidden px-4 py-24 text-darkOlive shadow-[0_-24px_50px_-22px_rgba(0,0,0,0.55),0_24px_50px_-22px_rgba(0,0,0,0.55)] sm:py-32"
     >
-      {/* top & bottom gold hairlines */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/45" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/45" />
+      {/* top & bottom double gold cardstock seams */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/55" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-[4px] h-px bg-gold/20" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-[4px] h-px bg-gold/20" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/55" />
 
       {/* lush bespoke rose & jasmine corner sprays */}
       <img
