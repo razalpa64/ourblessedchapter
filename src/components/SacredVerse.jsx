@@ -64,15 +64,16 @@ export default function SacredVerse() {
               <Motif className="h-7 w-7 text-gold/80" />
             </motion.div>
 
-            {/* Arabic Quranic verse */}
+            {/* Arabic Quranic verse — balanced into symmetrical poetic clauses */}
             <Reveal delay={0.08} y={14} className="mt-7">
               <p
                 dir="rtl"
                 lang="ar"
-                className="mx-auto max-w-[26ch] font-arabic leading-[2.15] text-champagne"
-                style={{ fontSize: 'clamp(1.18rem, 4.8vw, 1.65rem)' }}
+                className="mx-auto font-arabic leading-[2.1] text-champagne"
+                style={{ fontSize: 'clamp(1.04rem, 4vw, 1.52rem)', textWrap: 'balance' }}
               >
-                {wedding.arabic.ayah}
+                <span className="block">{wedding.arabic.ayahLines[0]}</span>
+                <span className="block mt-1">{wedding.arabic.ayahLines[1]}</span>
               </p>
             </Reveal>
 

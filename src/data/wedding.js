@@ -45,10 +45,18 @@ export const wedding = {
     bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     bismillahMeaning: 'In the name of Allah, the Most Gracious, the Most Merciful',
     ayah: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
+    ayahLines: [
+      'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا',
+      'لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
+    ],
     ayahTranslation:
       'And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them, and He placed between you affection and mercy.',
     ayahRef: 'Surah Ar-Rum · 30:21',
     dua: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
+    duaLines: [
+      'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا',
+      'وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
+    ],
     duaTranslation:
       'May Allah bless you both, shower His blessings upon you, and unite you together in goodness.',
   },
