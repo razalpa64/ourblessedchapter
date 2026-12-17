@@ -25,9 +25,9 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [])
 
-  /* let the emerging letter blend smoothly into the full invitation card */
+  /* reveal the card immediately as the envelope begins its final cross-dissolve */
   const handleReveal = useCallback(() => {
-    window.setTimeout(() => setRevealed(true), 240)
+    setRevealed(true)
   }, [])
 
   const handleOpened = useCallback(() => {

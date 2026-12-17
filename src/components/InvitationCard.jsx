@@ -87,15 +87,16 @@ export default function InvitationCard({ revealed }) {
 
           {/* ——— the heirloom card ——— */}
           <motion.article
-            initial={reduce ? false : { opacity: 0, y: 46, scale: 0.98 }}
-            animate={revealed ? { opacity: 1, y: 0, scale: 1 } : {}}
-            transition={{ duration: 1.35, ease: EASE, delay: 0.04 }}
+            initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+            animate={revealed ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.9, ease: EASE }}
             className="paper-ivory relative w-full max-w-[35.5rem] overflow-hidden shadow-card"
             style={{
               borderRadius: '999px 999px 10px 10px',
               paddingInline: 'clamp(1.2rem, 5.2vw, 2.9rem)',
               paddingTop: 'clamp(7.2rem, 27vw, 10.6rem)',
               paddingBottom: 'clamp(3.6rem, 11.5vw, 4.5rem)',
+              willChange: 'transform, opacity',
               boxShadow:
                 '0 46px 95px -34px rgba(6, 12, 8, 0.76), 0 14px 34px -22px rgba(6, 12, 8, 0.52), inset 0 0 64px rgba(180,160,120,0.14)',
             }}
@@ -154,7 +155,7 @@ export default function InvitationCard({ revealed }) {
               src="/media/floral-arch-crown.png"
               alt=""
               aria-hidden="true"
-              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={
                 revealed
                   ? {
@@ -165,8 +166,8 @@ export default function InvitationCard({ revealed }) {
                   : {}
               }
               transition={{
-                opacity: { duration: 1.5, ease: EASE, delay: 0.1 },
-                scale: { duration: 1.6, ease: EASE, delay: 0.1 },
+                opacity: { duration: 0.85, ease: EASE },
+                scale: { duration: 0.95, ease: EASE },
                 rotate: { duration: 11, repeat: Infinity, ease: 'easeInOut' },
               }}
               className="pointer-events-none absolute inset-x-0 top-[0.8rem] mx-auto w-[84%] max-w-[28.5rem] sm:top-[1.1rem]"
@@ -181,18 +182,18 @@ export default function InvitationCard({ revealed }) {
             />
 
             <div className="relative flex flex-col items-center text-center">
-              {/* ABOVE-THE-FOLD REVEAL (eager when letter opens) */}
+              {/* ABOVE-THE-FOLD REVEAL (fast tight stagger so card is alive right as curtain clears) */}
               <RevealGate active={revealed} eager>
-                <Reveal delay={0.08} y={10} duration={1.1} className="relative">
+                <Reveal delay={0.04} y={8} duration={0.7} className="relative">
                   <Monogram left={wedding.initials.left} right={wedding.initials.right} size="md" />
                 </Reveal>
 
-                <Reveal delay={0.14} y={8} className="mt-3 w-full">
+                <Reveal delay={0.08} y={6} duration={0.7} className="mt-3 w-full">
                   <Divider max="max-w-[9.5rem] mx-auto" />
                 </Reveal>
 
                 {/* bismillah + English meaning */}
-                <Reveal delay={0.22} y={12} className="mt-4">
+                <Reveal delay={0.12} y={8} duration={0.75} className="mt-4">
                   <p
                     dir="rtl"
                     lang="ar"
@@ -210,12 +211,12 @@ export default function InvitationCard({ revealed }) {
                   </p>
                 </Reveal>
 
-                <Reveal delay={0.28} y={8} className="mt-5">
+                <Reveal delay={0.16} y={6} duration={0.7} className="mt-5">
                   <p className="eyebrow text-darkOlive/60">{wedding.texts.withFamilies}</p>
                 </Reveal>
 
                 {/* ——— couple & parents: the romantic heart of the card ——— */}
-                <Reveal delay={0.35} y={16} className="mt-4 w-full">
+                <Reveal delay={0.2} y={10} duration={0.8} className="mt-4 w-full">
                   <h1
                     id="invitation-title"
                     className="flex flex-col items-center text-darkOlive"
@@ -265,18 +266,18 @@ export default function InvitationCard({ revealed }) {
                   </h1>
                 </Reveal>
 
-                <Reveal delay={0.44} y={12} className="mt-5 w-full">
+                <Reveal delay={0.24} y={10} duration={0.75} className="mt-5 w-full">
                   <p className="mx-auto max-w-[26ch] font-serif text-[clamp(0.94rem,3.5vw,1.1rem)] italic leading-relaxed text-darkOlive/80">
                     {wedding.texts.request}
                   </p>
                 </Reveal>
 
-                <Reveal delay={0.5} y={10} className="mt-6 w-full">
+                <Reveal delay={0.28} y={8} duration={0.75} className="mt-6 w-full">
                   <Flourish className="mx-auto h-3 w-[10rem] text-gold" />
                 </Reveal>
 
                 {/* ——— date & schedule architectural plaque ——— */}
-                <Reveal delay={0.56} y={14} className="mt-6 w-full">
+                <Reveal delay={0.32} y={10} duration={0.8} className="mt-6 w-full">
                   <div className="relative mx-auto max-w-[26.5rem] border border-gold/35 bg-white/35 px-2.5 py-4 shadow-[inset_0_0_24px_rgba(182,154,96,0.08)] sm:px-5">
                     <CornerCurl className="pointer-events-none absolute left-1 top-1 h-4 w-4 text-gold/45" />
                     <CornerCurl className="pointer-events-none absolute right-1 top-1 h-4 w-4 text-gold/45 [transform:scaleX(-1)]" />

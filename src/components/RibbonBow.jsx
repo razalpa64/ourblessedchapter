@@ -20,56 +20,45 @@ export default function RibbonBow({ className = '', style, phase = 'idle' }) {
   const sheen = `sheen-${raw}`
 
   const dur = (d, delay = 0) => ({
-    duration: reduce ? 0.2 : d,
+    duration: reduce ? 0.18 : d,
     delay: reduce ? 0 : delay,
     ease: [0.22, 1, 0.36, 1],
   })
 
-  const tugging = phase === 'tug'
   const untying = phase === 'untie' || phase === 'gone'
   const gone = phase === 'gone'
 
-  /* Loops uncurl outward and flatten into loose ribbon folds rather than shrinking */
+  /* Loops uncurl outward and flatten into loose silk strands in one fluid sweep */
   const leftLoopAnim = gone
     ? { x: -34, y: 10, rotate: -26, scaleX: 1.15, scaleY: 0.28, opacity: 0 }
     : untying
-      ? { x: -16, y: 6, rotate: -18, scaleX: 1.24, scaleY: 0.42, opacity: 0.92 }
-      : tugging
-        ? { x: -3, y: 1.5, rotate: -5, scaleX: 1.06, scaleY: 0.9, opacity: 1 }
-        : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
+      ? { x: -15, y: 6, rotate: -16, scaleX: 1.22, scaleY: 0.44, opacity: 0.94 }
+      : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
 
   const rightLoopAnim = gone
     ? { x: 34, y: 10, rotate: 26, scaleX: 1.15, scaleY: 0.28, opacity: 0 }
     : untying
-      ? { x: 16, y: 6, rotate: 18, scaleX: 1.24, scaleY: 0.42, opacity: 0.92 }
-      : tugging
-        ? { x: 3, y: 1.5, rotate: 5, scaleX: 1.06, scaleY: 0.9, opacity: 1 }
-        : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
+      ? { x: 15, y: 6, rotate: 16, scaleX: 1.22, scaleY: 0.44, opacity: 0.94 }
+      : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
 
-  /* Tails get tugged outward & downward, then sweep clear */
+  /* Tails pull outward & downward, then sweep clear */
   const leftTailAnim = gone
-    ? { x: -36, y: 18, rotate: 22, scaleY: 1.08, opacity: 0 }
+    ? { x: -34, y: 16, rotate: 22, scaleY: 1.08, opacity: 0 }
     : untying
-      ? { x: -14, y: 9, rotate: 14, scaleY: 1.1, opacity: 0.95 }
-      : tugging
-        ? { x: -7, y: 5, rotate: 8, scaleY: 1.06, opacity: 1 }
-        : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
+      ? { x: -12, y: 8, rotate: 13, scaleY: 1.08, opacity: 0.95 }
+      : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
 
   const rightTailAnim = gone
-    ? { x: 36, y: 18, rotate: -22, scaleY: 1.08, opacity: 0 }
+    ? { x: 34, y: 16, rotate: -22, scaleY: 1.08, opacity: 0 }
     : untying
-      ? { x: 14, y: 9, rotate: -14, scaleY: 1.1, opacity: 0.95 }
-      : tugging
-        ? { x: 7, y: 5, rotate: -8, scaleY: 1.06, opacity: 1 }
-        : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
+      ? { x: 12, y: 8, rotate: -13, scaleY: 1.08, opacity: 0.95 }
+      : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
 
   const knotAnim = gone
-    ? { scaleX: 1.25, scaleY: 0.7, y: 4, opacity: 0 }
+    ? { scaleX: 1.22, scaleY: 0.72, y: 4, opacity: 0 }
     : untying
-      ? { scaleX: 1.16, scaleY: 0.86, y: 1, opacity: 0.95 }
-      : tugging
-        ? { scaleX: 1.06, scaleY: 0.95, y: 0.5, opacity: 1 }
-        : { scaleX: 1, scaleY: 1, y: 0, opacity: 1 }
+      ? { scaleX: 1.14, scaleY: 0.88, y: 1, opacity: 0.96 }
+      : { scaleX: 1, scaleY: 1, y: 0, opacity: 1 }
 
   return (
     <svg viewBox="0 0 180 130" className={className} style={style} fill="none" aria-hidden="true">

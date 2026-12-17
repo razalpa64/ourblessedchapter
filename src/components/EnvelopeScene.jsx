@@ -77,30 +77,27 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
     const at = (ms, fn) =>
       timers.current.push(setTimeout(() => alive.current && fn(), ms * speed))
 
-    at(0, () => setStage('ribbonTug'))
-    at(300, () => setStage('ribbonUntie'))
-    at(780, () => setStage('ribbonGone'))
-    at(1180, () => setStage('sealCrack'))
-    at(1460, () => setStage('sealBreak'))
-    at(1850, () => setStage('flapOpen'))
-    at(2240, () => setFlapBehind(true))
-    at(2750, () => setStage('letterRise'))
-    at(3450, () => setLetterForward(true))
-    at(4150, () => {
+    at(0, () => setStage('ribbonUntie'))
+    at(560, () => setStage('ribbonGone'))
+    at(1040, () => setStage('sealCrack'))
+    at(1300, () => setStage('sealBreak'))
+    at(1680, () => setStage('flapOpen'))
+    at(2100, () => setFlapBehind(true))
+    at(2480, () => setStage('letterRise'))
+    at(3020, () => setLetterForward(true))
+    at(3560, () => {
       setStage('exit')
       onReveal?.()
     })
-    at(5150, () => onComplete())
+    at(4420, () => onComplete())
   }, [busy, stage, reduce, onComplete, onReveal])
 
   const bowPhase =
     stage === 'sealed'
       ? 'idle'
-      : stage === 'ribbonTug'
-        ? 'tug'
-        : stage === 'ribbonUntie'
-          ? 'untie'
-          : 'gone'
+      : stage === 'ribbonUntie'
+        ? 'untie'
+        : 'gone'
 
   const ribbonUntied = stage !== 'sealed'
   const ribbonGone = [
@@ -128,8 +125,8 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
       className="fixed inset-0 z-50 paper-green overflow-hidden"
       initial={{ opacity: 1 }}
       animate={{ opacity: exiting ? 0 : 1 }}
-      transition={{ duration: reduce ? 0.2 : 1.0, ease: EASE }}
-      style={{ pointerEvents: exiting ? 'none' : 'auto' }}
+      transition={{ duration: reduce ? 0.2 : 0.86, ease: EASE }}
+      style={{ pointerEvents: exiting ? 'none' : 'auto', willChange: 'opacity' }}
     >
       <SceneAtmosphere floralX={floralX} floralY={floralY} dim={letterUp} />
       <GoldMotes count={20} className="z-0 opacity-85" />
@@ -325,13 +322,13 @@ function Envelope({
   const envelopeSink = exiting
     ? { y: 155, scale: 0.86, rotate: -1, opacity: 0 }
     : letterUp
-      ? { y: 105, scale: 0.9, rotate: -0.6, opacity: 1 }
+      ? { y: 110, scale: 0.9, rotate: -0.6, opacity: 1 }
       : { y: 0, scale: 1, rotate: 0, opacity: 1 }
 
   const sinkTransition = {
-    duration: dur ?? 1.25,
+    duration: dur ?? (exiting ? 0.82 : 1.15),
     ease: EASE,
-    opacity: { duration: exiting ? (reduce ? 0.2 : 0.65) : 0.4 },
+    opacity: { duration: exiting ? (reduce ? 0.2 : 0.55) : 0.35 },
   }
 
   return (
@@ -479,23 +476,21 @@ function Envelope({
         />
       </motion.div>
 
-      {/* 4. The Arched Floral Invitation Card — slides out & zooms forward into InvitationCard */}
+      {/* 4. The Arched Floral Invitation Card — ONE monotonic upward & forward glide (never reverses!) */}
       <motion.div
         className="absolute left-[10%] right-[10%] top-[8%] h-[85%]"
         initial={false}
         animate={
           exiting
-            ? { y: '-48%', scale: 1.24, rotate: 0, opacity: 0 }
-            : letterForward
-              ? { y: '-74%', scale: 1.08, rotate: 0, opacity: 1 }
-              : letterUp
-                ? { y: '-86%', scale: 1.02, rotate: -1, opacity: 1 }
-                : { y: '6%', scale: 0.96, rotate: 0, opacity: 1 }
+            ? { y: '-68%', scale: 1.24, rotate: 0, opacity: 0 }
+            : letterUp
+              ? { y: '-56%', scale: 1.1, rotate: -0.4, opacity: 1 }
+              : { y: '6%', scale: 0.96, rotate: 0, opacity: 1 }
         }
         transition={{
-          duration: dur ?? (exiting ? 0.9 : letterForward ? 0.8 : 1.25),
-          ease: exiting ? EASE : SILK_IN_OUT,
-          opacity: { duration: exiting ? (reduce ? 0.2 : 0.65) : 0.35, ease: EASE },
+          duration: dur ?? (exiting ? 0.82 : 1.18),
+          ease: EASE,
+          opacity: { duration: exiting ? (reduce ? 0.18 : 0.58) : 0.3, ease: EASE },
         }}
         style={{
           zIndex: letterForward ? 36 : 14,
@@ -767,13 +762,13 @@ function Ribbon({
         animate={
           gone
             ? {
-                x: '-114%',
-                y: '38%',
-                rotate: -16,
-                scaleX: 0.78,
-                scaleY: 0.9,
-                opacity: 0,
-              }
+              x: '-114%',
+              y: '38%',
+              rotate: -16,
+              scaleX: 0.78,
+              scaleY: 0.9,
+              opacity: 0,
+            }
             : untied
               ? { x: '-2%', y: '3%', rotate: 2, scaleX: 1, opacity: 1 }
               : { x: 0, y: 0, rotate: 0, scaleX: 1, opacity: 1 }
@@ -801,13 +796,13 @@ function Ribbon({
         animate={
           gone
             ? {
-                x: '114%',
-                y: '38%',
-                rotate: 16,
-                scaleX: 0.78,
-                scaleY: 0.9,
-                opacity: 0,
-              }
+              x: '114%',
+              y: '38%',
+              rotate: 16,
+              scaleX: 0.78,
+              scaleY: 0.9,
+              opacity: 0,
+            }
             : untied
               ? { x: '2%', y: '3%', rotate: -2, scaleX: 1, opacity: 1 }
               : { x: 0, y: 0, rotate: 0, scaleX: 1, opacity: 1 }
@@ -889,19 +884,20 @@ function Ribbon({
           transition={{ duration: 0.4 }}
         />
 
-        <motion.div
-          className="absolute inset-0"
-          animate={
-            sealBroken
-              ? { opacity: 0, scale: 1.03 }
-              : sealCracked
-                ? { scale: [1, 0.96, 1.02], opacity: 1 }
-                : { opacity: 1, scale: 1 }
-          }
-          transition={{ duration: reduce ? 0.18 : 0.25, ease: EASE }}
-        >
-          <WaxSeal size="100%" className="h-full w-full" cracked={sealCracked} />
-        </motion.div>
+        {!sealBroken && (
+          <motion.div
+            className="absolute inset-0"
+            style={{ willChange: 'transform' }}
+            animate={
+              sealCracked
+                ? { scale: [1, 0.96, 1.02] }
+                : { scale: 1 }
+            }
+            transition={{ duration: reduce ? 0.16 : 0.22, ease: EASE }}
+          >
+            <WaxSeal size="100%" className="h-full w-full" cracked={sealCracked} />
+          </motion.div>
+        )}
 
         {sealBroken && !waxCleared && (
           <>
