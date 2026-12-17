@@ -60,7 +60,7 @@ export default function Countdown() {
       ref={ref}
       id="countdown"
       aria-labelledby="countdown-title"
-      className="relative isolate px-4 pb-20 pt-14 sm:pb-28 sm:pt-20"
+      className="relative isolate px-4 pb-14 pt-10 sm:pb-20 sm:pt-14"
     >
       {/* atmosphere (seamless over continuous paper — no top/bottom edge jumps) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -77,14 +77,14 @@ export default function Countdown() {
           alt=""
           loading="lazy"
           style={{ y: driftB, rotate: 90 }}
-          className="absolute -right-[8%] top-[8%] w-[52vw] max-w-[320px] opacity-[0.38] sm:-right-[2%] sm:w-[22vw]"
+          className="absolute -right-[4%] top-0 w-[42vw] max-w-[260px] opacity-[0.28] sm:-right-[1%] sm:w-[19vw]"
         />
         <motion.img
           src="/media/floral-garland-dark.png"
           alt=""
           loading="lazy"
           style={{ y: driftA, rotate: -90 }}
-          className="absolute -left-[8%] bottom-[8%] w-[52vw] max-w-[320px] opacity-[0.36] sm:-left-[2%] sm:w-[22vw]"
+          className="absolute -left-[4%] bottom-0 w-[42vw] max-w-[260px] opacity-[0.26] sm:-left-[1%] sm:w-[19vw]"
         />
       </div>
 
