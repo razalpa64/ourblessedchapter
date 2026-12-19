@@ -49,25 +49,40 @@ export default function InvitationCard({ revealed }) {
           src="/media/floral-wreath-light.webp"
           alt=""
           style={{ y: drift1 }}
-          className="absolute left-1/2 top-[2%] w-[128vw] max-w-[820px] -translate-x-1/2 opacity-[0.14] sm:top-[-2%] sm:w-[52vw]"
+          className="absolute left-1/2 top-[2%] w-[128vw] max-w-[820px] -translate-x-1/2 opacity-[0.14] sm:top-[-2%] sm:w-[56vw]"
         />
         <motion.img decoding="async"
           src="/media/floral-garland-dark.webp"
           alt=""
           style={{ y: drift2 }}
-          className="absolute -left-[12%] top-[16%] w-[68vw] max-w-[420px] opacity-[0.42] sm:-left-[3%] sm:top-[16%] sm:w-[27vw]"
+          className="absolute -left-[12%] top-[16%] w-[68vw] max-w-[420px] opacity-[0.42] sm:-left-[3%] sm:top-[16%] sm:w-[30vw] sm:max-w-[460px]"
         />
         <motion.img decoding="async"
           src="/media/floral-garland-dark.webp"
           alt=""
           style={{ y: drift3, rotate: 180 }}
-          className="absolute -right-[12%] bottom-[8%] w-[68vw] max-w-[420px] opacity-[0.4] sm:-right-[3%] sm:bottom-[10%] sm:w-[27vw]"
+          className="absolute -right-[12%] bottom-[8%] w-[68vw] max-w-[420px] opacity-[0.4] sm:-right-[3%] sm:bottom-[10%] sm:w-[30vw] sm:max-w-[460px]"
         />
         <motion.img decoding="async"
           src="/media/floral-bloom-light.webp"
           alt=""
           style={{ y: drift3, rotate: spin }}
-          className="absolute left-[6%] top-[6%] w-[28vw] max-w-[160px] opacity-[0.10] sm:left-[10%] sm:w-[11vw]"
+          className="absolute left-[6%] top-[6%] w-[28vw] max-w-[160px] opacity-[0.10] sm:left-[10%] sm:w-[14vw] sm:max-w-[220px] sm:opacity-[0.16]"
+        />
+        {/* desktop-only flank fillers — staggered mid-height garlands for the wide sides */}
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -right-[4%] top-[34%] hidden w-[26vw] max-w-[420px] rotate-180 opacity-[0.34] sm:block sm:w-[28vw]"
+        />
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -left-[4%] top-[58%] hidden w-[24vw] max-w-[400px] opacity-[0.32] sm:block sm:w-[26vw]"
         />
         <div className="absolute inset-0 bg-[radial-gradient(75%_45%_at_50%_28%,rgba(182,154,96,0.08),transparent_72%)]" />
       </div>

@@ -25,7 +25,22 @@ export default function SacredVerse() {
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute inset-x-0 top-1/2 mx-auto w-[120vw] max-w-[640px] -translate-y-1/2 opacity-[0.10] sm:w-[46vw]"
+          className="absolute inset-x-0 top-1/2 mx-auto w-[120vw] max-w-[640px] -translate-y-1/2 opacity-[0.10] sm:w-[56vw] sm:max-w-[820px]"
+        />
+        {/* desktop-only flank fillers beside the ayah frame */}
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -left-[5%] top-[14%] hidden w-[24vw] max-w-[380px] opacity-[0.36] sm:block sm:w-[26vw]"
+        />
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -right-[5%] bottom-[10%] hidden w-[26vw] max-w-[400px] rotate-180 opacity-[0.34] sm:block sm:w-[28vw]"
         />
       </div>
 
