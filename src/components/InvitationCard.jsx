@@ -41,7 +41,7 @@ export default function InvitationCard({ revealed }) {
       id="invitation"
       tabIndex={-1}
       aria-labelledby="invitation-title"
-      className="relative isolate px-4 pb-12 pt-12 outline-none sm:px-8 sm:pb-16 sm:pt-20"
+      className="relative isolate px-4 pb-4 pt-12 outline-none sm:px-8 sm:pb-8 sm:pt-20"
     >
       {/* backdrop botanicals & warm candlelight (no edge-clipped gradients) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -451,13 +451,14 @@ export default function InvitationCard({ revealed }) {
           </motion.article>
         </div>
 
-        {/* scroll cue — centered under the card now; mt-24 drops it clear of
-            the jasmine cluster, which hangs ~60px past the card bottom */}
+        {/* scroll cue — centered under the card; mt-20 clears the jasmine
+            cluster's ~60px overhang with room to spare, keeping the band
+            below the card tight */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={revealed ? { opacity: 1 } : {}}
           transition={{ duration: 1.4, delay: 1.1 }}
-          className="relative z-10 mt-24 flex flex-col items-center gap-3"
+          className="relative z-10 mt-20 flex flex-col items-center gap-3"
           aria-hidden="true"
         >
           <span className="font-sans text-[0.5rem] uppercase tracking-[0.42em] text-champagne/45">
