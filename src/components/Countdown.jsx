@@ -70,7 +70,22 @@ export default function Countdown() {
           loading="lazy"
           decoding="async"
           style={{ y: driftA }}
-          className="absolute left-1/2 top-[46%] w-[132vw] max-w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-[0.12] sm:w-[50vw] sm:max-w-[580px]"
+          className="absolute left-1/2 top-[46%] w-[132vw] max-w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-[0.12] sm:w-[58vw] sm:max-w-[800px]"
+        />
+        {/* desktop-only flank fillers — countdown's sides were completely bare */}
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -left-[4%] top-[18%] hidden w-[24vw] max-w-[400px] opacity-[0.36] sm:block sm:w-[26vw]"
+        />
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -right-[4%] bottom-[14%] hidden w-[26vw] max-w-[420px] rotate-180 opacity-[0.34] sm:block sm:w-[28vw]"
         />
       </div>
 

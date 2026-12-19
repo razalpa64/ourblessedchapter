@@ -991,13 +991,13 @@ function SceneAtmosphere({ floralX, floralY, dim }) {
       <motion.img decoding="async"
         src="/media/floral-wreath-light.webp"
         alt=""
-        className="absolute inset-x-0 top-[8%] mx-auto w-[110vw] max-w-[680px] opacity-[0.09] sm:w-[46vw]"
+        className="absolute inset-x-0 top-[8%] mx-auto w-[110vw] max-w-[680px] opacity-[0.09] sm:w-[52vw] sm:max-w-[780px]"
         style={{ x: floralY }}
       />
       <motion.img decoding="async"
         src="/media/floral-garland-dark.webp"
         alt=""
-        className="absolute -left-[6%] -top-[4%] w-[58vw] max-w-[320px] opacity-[0.48] sm:-left-[2%] sm:-top-[2%] sm:w-[25vw] sm:max-w-[340px]"
+        className="absolute -left-[6%] -top-[4%] w-[58vw] max-w-[320px] opacity-[0.48] sm:-left-[3%] sm:-top-[3%] sm:w-[29vw] sm:max-w-[440px]"
         style={{ x: floralX, y: floralY }}
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: dim ? 0.16 : 0.48, scale: 1 }}
@@ -1006,7 +1006,7 @@ function SceneAtmosphere({ floralX, floralY, dim }) {
       <motion.img decoding="async"
         src="/media/floral-garland-dark.webp"
         alt=""
-        className="absolute -bottom-[4%] -right-[6%] w-[58vw] max-w-[320px] opacity-[0.45] sm:-bottom-[3%] sm:-right-[2%] sm:w-[25vw] sm:max-w-[340px]"
+        className="absolute -bottom-[4%] -right-[6%] w-[58vw] max-w-[320px] opacity-[0.45] sm:-bottom-[4%] sm:-right-[3%] sm:w-[29vw] sm:max-w-[440px]"
         style={{ x: floralX, y: floralY, rotate: 180 }}
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: dim ? 0.14 : 0.45, scale: 1 }}
@@ -1015,13 +1015,21 @@ function SceneAtmosphere({ floralX, floralY, dim }) {
       <motion.img decoding="async"
         src="/media/floral-jasmine-light.webp"
         alt=""
-        className="absolute -right-[16%] top-[10%] w-[44vw] max-w-[230px] opacity-[0.18] sm:-right-[4%] sm:w-[17vw]"
+        className="absolute -right-[16%] top-[10%] w-[44vw] max-w-[230px] opacity-[0.18] sm:-right-[3%] sm:w-[21vw] sm:max-w-[330px]"
         style={{ x: floralY, rotate: 172 }}
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: dim ? 0.08 : 0.18, scale: 1 }}
         transition={{ duration: 2.2, ease: EASE, delay: 0.45 }}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_42%,transparent_28%,rgba(8,14,10,0.62)_100%)]" />
+      {/* desktop-only: mirror sprig fills the bare bottom-left flank */}
+      <img
+        src="/media/floral-jasmine-light.webp"
+        alt=""
+        decoding="async"
+        className="absolute -left-[14%] bottom-[8%] hidden w-[17vw] max-w-[260px] rotate-[8deg] opacity-[0.13] sm:block sm:-left-[3%] sm:w-[19vw] sm:max-w-[300px]"
+      />
+      {/* desktop-only: lift the vignette so wide flanks read as space, not black */}
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_42%,transparent_28%,rgba(8,14,10,0.62)_100%)] sm:opacity-75" />
     </div>
   )
 }

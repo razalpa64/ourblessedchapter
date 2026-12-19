@@ -24,21 +24,21 @@ export default function Closing({ onReplay }) {
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute left-1/2 top-[6%] w-[136vw] max-w-[740px] -translate-x-1/2 opacity-[0.14] sm:w-[52vw]"
+          className="absolute left-1/2 top-[6%] w-[136vw] max-w-[740px] -translate-x-1/2 opacity-[0.14] sm:w-[56vw] sm:max-w-[820px]"
         />
         <img
           src="/media/floral-garland-dark.webp"
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute -bottom-[4%] -left-[8%] w-[58vw] max-w-[340px] -rotate-90 opacity-[0.4] sm:-left-[2%] sm:w-[23vw]"
+          className="absolute -bottom-[4%] -left-[8%] w-[58vw] max-w-[340px] -rotate-90 opacity-[0.4] sm:-left-[3%] sm:w-[27vw] sm:max-w-[440px]"
         />
         <img
           src="/media/floral-garland-dark.webp"
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute -right-[8%] -top-[3%] w-[56vw] max-w-[320px] rotate-90 opacity-[0.38] sm:-right-[2%] sm:w-[22vw]"
+          className="absolute -right-[8%] -top-[3%] w-[56vw] max-w-[320px] rotate-90 opacity-[0.38] sm:-right-[3%] sm:w-[26vw] sm:max-w-[420px]"
         />
       </div>
 
