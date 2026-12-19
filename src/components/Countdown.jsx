@@ -38,7 +38,6 @@ export default function Countdown() {
   }
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const driftA = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [36, -36])
-  const driftB = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-24, 30])
 
   useEffect(() => {
     const id = setInterval(() => setT(diff()), 1000)
@@ -60,24 +59,18 @@ export default function Countdown() {
       ref={ref}
       id="countdown"
       aria-labelledby="countdown-title"
-      className="relative isolate px-4 pb-14 pt-0 sm:pb-20 sm:pt-2"
+      className="lazy-section relative isolate px-4 pb-14 pt-0 sm:pb-20 sm:pt-2"
     >
       {/* atmosphere (seamless over continuous paper — no top/bottom edge jumps) */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_50%,rgba(182,154,96,0.1),transparent_74%)]" />
         <motion.img
           src="/media/floral-wreath-light.webp"
           alt=""
           loading="lazy"
+          decoding="async"
           style={{ y: driftA }}
           className="absolute left-1/2 top-[46%] w-[132vw] max-w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-[0.12] sm:w-[50vw] sm:max-w-[580px]"
-        />
-        <motion.img
-          src="/media/floral-garland-dark.png"
-          alt=""
-          loading="lazy"
-          style={{ y: driftB, rotate: 90 }}
-          className="absolute -right-[3%] -top-16 w-[46vw] max-w-[280px] opacity-[0.28] sm:top-[-5rem] sm:-right-[1%] sm:w-[20vw]"
         />
       </div>
 

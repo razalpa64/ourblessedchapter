@@ -54,7 +54,7 @@ export default function EventDetails() {
     >
       {/* lush bespoke rose & jasmine corner sprays */}
       <img
-        src="/media/floral-bouquet-corner.png"
+        src="/media/floral-bouquet-corner.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -62,7 +62,7 @@ export default function EventDetails() {
         className="pointer-events-none absolute bottom-[7%] right-0 w-[min(42vw,12rem)] rotate-180 opacity-60 sm:bottom-[6%] sm:right-0 sm:w-[min(23vw,15rem)] sm:opacity-75"
       />
       <img
-        src="/media/floral-bouquet-corner.png"
+        src="/media/floral-bouquet-corner.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -77,7 +77,7 @@ export default function EventDetails() {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/55" />
 
       <img
-        src="/media/floral-arch-crown.png"
+        src="/media/floral-arch-crown.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"

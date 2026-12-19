@@ -45,10 +45,9 @@ export default function GoldMotes({ count = 16, className = '' }) {
             width: m.size,
             height: m.size,
             background: m.bokeh
-              ? 'radial-gradient(circle, rgba(242,216,158,0.34) 0%, rgba(198,164,96,0.12) 55%, transparent 100%)'
+              ? 'radial-gradient(circle, rgba(242,216,158,0.30) 0%, rgba(198,164,96,0.12) 55%, transparent 72%)'
               : 'radial-gradient(circle, rgba(255,246,220,0.95) 0%, rgba(214,178,108,0.58) 55%, transparent 100%)',
             boxShadow: m.bokeh ? undefined : '0 0 10px rgba(226,196,132,0.6)',
-            filter: m.bokeh ? 'blur(2px)' : undefined,
             animation: `mote ${m.duration}s ease-in-out ${m.delay}s infinite`,
             willChange: 'transform, opacity',
           }}

@@ -268,6 +268,15 @@
   }
 }
 
+/* Sections far below the fold are skipped by the engine (layout, paint, and
+   their ambient particle animations) until the guest scrolls near them —
+   keeps long-page scrolling smooth on mid-range phones. `auto` remembers the
+   real size after first render so the scrollbar never jumps. */
+.lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 /* a slow sheen that travels across the envelope paper */
 @keyframes sheen {
   0%,

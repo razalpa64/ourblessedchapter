@@ -428,8 +428,8 @@ function Envelope({
             }}
           >
             <div className="h-full w-full" style={{ transform: 'scaleY(-1)' }}>
-              <img
-                src="/media/envelope-liner-damask.png"
+              <img decoding="async"
+                src="/media/envelope-liner-damask.webp"
                 alt=""
                 aria-hidden="true"
                 className="h-full w-full object-cover object-bottom opacity-95"
@@ -474,8 +474,8 @@ function Envelope({
         animate={envelopeSink}
         transition={sinkTransition}
       >
-        <img
-          src="/media/envelope-liner-damask.png"
+        <img decoding="async"
+          src="/media/envelope-liner-damask.webp"
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover object-bottom opacity-95"
@@ -635,8 +635,8 @@ function LetterFace({ visible }) {
       <div className="pointer-events-none absolute inset-[0.48em] rounded-t-[84px] rounded-b-[4px] border border-gold/55" />
       <div className="pointer-events-none absolute inset-[0.76em] rounded-t-[80px] rounded-b-[2px] border border-gold/25" />
 
-      <img
-        src="/media/floral-arch-crown.png"
+      <img decoding="async"
+        src="/media/floral-arch-crown.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[0.3rem] mx-auto w-[56%] opacity-90"
@@ -700,14 +700,14 @@ function LetterFace({ visible }) {
         </p>
       </div>
 
-      <img
-        src="/media/floral-bouquet-corner.png"
+      <img decoding="async"
+        src="/media/floral-bouquet-corner.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-[4%] -left-[4%] w-[24%] -rotate-90 opacity-75"
       />
-      <img
-        src="/media/floral-bouquet-corner.png"
+      <img decoding="async"
+        src="/media/floral-bouquet-corner.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-[4%] -right-[4%] w-[24%] rotate-180 opacity-75"
@@ -981,7 +981,7 @@ function PetalBurst() {
       aria-hidden="true"
     >
       {petals.map((p, i) => (
-        <motion.img
+        <motion.img decoding="async"
           key={`petal-${i}`}
           src="/media/floral-bloom-light.webp"
           alt=""
@@ -1038,14 +1038,14 @@ function SceneAtmosphere({ floralX, floralY, dim }) {
       className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden="true"
     >
-      <motion.img
+      <motion.img decoding="async"
         src="/media/floral-wreath-light.webp"
         alt=""
         className="absolute inset-x-0 top-[8%] mx-auto w-[110vw] max-w-[680px] opacity-[0.09] sm:w-[46vw]"
         style={{ x: floralY }}
       />
-      <motion.img
-        src="/media/floral-garland-dark.png"
+      <motion.img decoding="async"
+        src="/media/floral-garland-dark.webp"
         alt=""
         className="absolute -left-[6%] -top-[4%] w-[58vw] max-w-[320px] opacity-[0.48] sm:-left-[2%] sm:-top-[2%] sm:w-[25vw] sm:max-w-[340px]"
         style={{ x: floralX, y: floralY }}
@@ -1053,8 +1053,8 @@ function SceneAtmosphere({ floralX, floralY, dim }) {
         animate={{ opacity: dim ? 0.16 : 0.48, scale: 1 }}
         transition={{ duration: 2.0, ease: EASE, delay: 0.2 }}
       />
-      <motion.img
-        src="/media/floral-garland-dark.png"
+      <motion.img decoding="async"
+        src="/media/floral-garland-dark.webp"
         alt=""
         className="absolute -bottom-[4%] -right-[6%] w-[58vw] max-w-[320px] opacity-[0.45] sm:-bottom-[3%] sm:-right-[2%] sm:w-[25vw] sm:max-w-[340px]"
         style={{ x: floralX, y: floralY, rotate: 180 }}
@@ -1062,7 +1062,7 @@ function SceneAtmosphere({ floralX, floralY, dim }) {
         animate={{ opacity: dim ? 0.14 : 0.45, scale: 1 }}
         transition={{ duration: 2.2, ease: EASE, delay: 0.35 }}
       />
-      <motion.img
+      <motion.img decoding="async"
         src="/media/floral-jasmine-light.webp"
         alt=""
         className="absolute -right-[16%] top-[10%] w-[44vw] max-w-[230px] opacity-[0.18] sm:-right-[4%] sm:w-[17vw]"
