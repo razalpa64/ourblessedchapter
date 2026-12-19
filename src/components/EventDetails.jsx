@@ -106,10 +106,23 @@ export default function EventDetails() {
           <p className="eyebrow text-goldMuted">{wedding.texts.detailsTitle}</p>
           <h2
             id="details-title"
-            className="mt-4 font-serif font-light leading-tight text-darkOlive"
-            style={{ fontSize: 'clamp(1.55rem, 5.8vw, 2.38rem)', letterSpacing: '0.05em' }}
+            className="mt-4 flex flex-col items-center font-script leading-tight text-darkOlive"
+            style={{ fontSize: 'clamp(1.6rem, 5.4vw, 2.5rem)' }}
           >
-            Sifna <span className="italic text-goldMuted">&amp;</span> Mohammed Fazil
+            {wedding.couples.map((c, i) => (
+              <span key={c.id} className="flex items-baseline gap-2">
+                {i > 0 && (
+                  <span aria-hidden="true" className="mr-1 font-serif text-[0.42em] text-goldMuted">
+                    ◆
+                  </span>
+                )}
+                <span>
+                  {c.brideDisplay}{' '}
+                  <span className="font-serif italic text-goldMuted">&amp;</span>{' '}
+                  {c.groomDisplay}
+                </span>
+              </span>
+            ))}
           </h2>
           <Flourish className="mt-5 h-3 w-[10rem] text-gold" />
         </Reveal>

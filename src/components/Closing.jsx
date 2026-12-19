@@ -99,19 +99,23 @@ export default function Closing({ onReplay }) {
             </Reveal>
 
             <Reveal delay={0.3} y={12} className="mt-6">
-              <p
-                className="font-display text-ivory"
-                style={{ fontSize: 'clamp(1rem, 4.1vw, 1.35rem)', letterSpacing: '0.18em' }}
-              >
-                {wedding.brideDisplay}
-              </p>
-              <p className="my-1.5 font-serif text-[0.9rem] italic text-gold">&amp;</p>
-              <p
-                className="font-display text-ivory"
-                style={{ fontSize: 'clamp(1rem, 4.1vw, 1.35rem)', letterSpacing: '0.18em' }}
-              >
-                {wedding.groomDisplay}
-              </p>
+              {wedding.couples.map((c, i) => (
+                <span key={c.id} className="flex flex-col items-center">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="my-2 flex items-center gap-2.5 text-gold/70">
+                      <span className="h-px w-8 bg-gold/40" />
+                      <span className="font-serif text-[0.7rem] italic">◆</span>
+                      <span className="h-px w-8 bg-gold/40" />
+                    </span>
+                  )}
+                  <p
+                    className="font-script text-champagne"
+                    style={{ fontSize: 'clamp(1.5rem, 6vw, 2.1rem)', lineHeight: 1.5 }}
+                  >
+                    {c.brideDisplay} <span className="text-gold">&amp;</span> {c.groomDisplay}
+                  </p>
+                </span>
+              ))}
               <p className="mt-3 font-sans text-[0.58rem] uppercase tracking-[0.44em] text-champagne/70">
                 {wedding.date.numeric}
               </p>
