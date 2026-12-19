@@ -269,7 +269,8 @@ export default function InvitationCard({ revealed }) {
                   revealed={revealed}
                 />
 
-                <Reveal delay={0.26} y={6} duration={0.7} className="mt-6 w-full">
+                {/* stronger break between the two couple units */}
+                <Reveal delay={0.26} y={6} duration={0.7} className="mt-9 w-full">
                   <Divider max="max-w-[7.5rem] mx-auto" color="rgba(182,154,96,0.55)" />
                 </Reveal>
 
@@ -476,7 +477,9 @@ export default function InvitationCard({ revealed }) {
 }
 
 /**
- * One couple on the card — calligraphy name, parentage, gold ampersand.
+ * One couple on the card — the two names chained by a single gold
+ * ampersand with nothing in between, parentage kept as a quiet footnote
+ * under the pair, so each bride–groom unit reads in one glance.
  * Rendered twice: two wedding functions on the same day.
  */
 function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }) {
@@ -487,47 +490,40 @@ function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }
         id={titleId}
         className="flex flex-col items-center text-[#2b2213]"
       >
-        <span
-          className="font-display font-normal leading-[1.4]"
-          style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
-        >
-          {couple.brideDisplay}
-        </span>
-        <span className="mt-1 font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/70">
-          {couple.brideParents}
-        </span>
-
-        <span className="my-2.5 flex items-center gap-3">
-          <motion.span
-            aria-hidden="true"
-            className="h-px w-9 origin-right bg-gold/55"
-            initial={reduce ? false : { scaleX: 0 }}
-            animate={revealed ? { scaleX: 1 } : {}}
-            transition={{ duration: 1.1, ease: EASE_INNER, delay: delay + 0.25 }}
-          />
+        {/* the pair — bride, ampersand, groom: one unbroken name chain */}
+        <span className="flex flex-col items-center">
           <span
-            className="font-script text-goldMuted"
-            style={{ fontSize: 'clamp(1.5rem, 5.6vw, 2.2rem)', lineHeight: 1 }}
+            className="font-display font-normal leading-[1.35]"
+            style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
           >
-            &amp;
+            {couple.brideDisplay}
           </span>
           <motion.span
             aria-hidden="true"
-            className="h-px w-9 origin-left bg-gold/55"
-            initial={reduce ? false : { scaleX: 0 }}
-            animate={revealed ? { scaleX: 1 } : {}}
-            transition={{ duration: 1.1, ease: EASE_INNER, delay: delay + 0.25 }}
-          />
+            className="font-script text-gold"
+            style={{ fontSize: 'clamp(1.7rem, 6vw, 2.4rem)', lineHeight: 1.15 }}
+            initial={reduce ? false : { opacity: 0, y: 5 }}
+            animate={revealed ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.9, ease: EASE_INNER, delay: delay + 0.3 }}
+          >
+            &amp;
+          </motion.span>
+          <span
+            className="balance font-display font-normal leading-[1.35]"
+            style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
+          >
+            {couple.groomDisplay}
+          </span>
         </span>
 
-        <span
-          className="balance font-display font-normal leading-[1.4]"
-          style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
-        >
-          {couple.groomDisplay}
-        </span>
-        <span className="mt-1 font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/70">
-          {couple.groomParents}
+        {/* parentage — quiet footnote under the pair, bride's line first */}
+        <span className="mt-2.5 flex flex-col items-center gap-1">
+          <span className="font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/65">
+            {couple.brideParents}
+          </span>
+          <span className="font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/65">
+            {couple.groomParents}
+          </span>
         </span>
       </Tag>
     </Reveal>
