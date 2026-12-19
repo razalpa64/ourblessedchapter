@@ -45,25 +45,25 @@ export default function InvitationCard({ revealed }) {
     >
       {/* backdrop botanicals & warm candlelight (no edge-clipped gradients) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <motion.img
+        <motion.img decoding="async"
           src="/media/floral-wreath-light.webp"
           alt=""
           style={{ y: drift1 }}
           className="absolute left-1/2 top-[2%] w-[128vw] max-w-[820px] -translate-x-1/2 opacity-[0.14] sm:top-[-2%] sm:w-[52vw]"
         />
-        <motion.img
-          src="/media/floral-garland-dark.png"
+        <motion.img decoding="async"
+          src="/media/floral-garland-dark.webp"
           alt=""
           style={{ y: drift2 }}
           className="absolute -left-[12%] top-[16%] w-[68vw] max-w-[420px] opacity-[0.42] sm:-left-[3%] sm:top-[16%] sm:w-[27vw]"
         />
-        <motion.img
-          src="/media/floral-garland-dark.png"
+        <motion.img decoding="async"
+          src="/media/floral-garland-dark.webp"
           alt=""
           style={{ y: drift3, rotate: 180 }}
           className="absolute -right-[12%] bottom-[8%] w-[68vw] max-w-[420px] opacity-[0.4] sm:-right-[3%] sm:bottom-[10%] sm:w-[27vw]"
         />
-        <motion.img
+        <motion.img decoding="async"
           src="/media/floral-bloom-light.webp"
           alt=""
           style={{ y: drift3, rotate: spin }}
@@ -150,8 +150,8 @@ export default function InvitationCard({ revealed }) {
             </div>
 
             {/* ——— hand-painted anemone & jasmine clusters draped over the arch ——— */}
-            <motion.img
-              src="/media/floral-cluster-top-left.png"
+            <motion.img decoding="async"
+              src="/media/floral-cluster-top-left.webp"
               alt=""
               aria-hidden="true"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
@@ -173,8 +173,8 @@ export default function InvitationCard({ revealed }) {
               style={{ y: cardFloralA }}
             />
             {/* ——— centred anemone crest filling the arch dome ——— */}
-            <motion.img
-              src="/media/floral-sprig.png"
+            <motion.img decoding="async"
+              src="/media/floral-sprig.webp"
               alt=""
               aria-hidden="true"
               initial={reduce ? false : { opacity: 0, y: -8 }}
@@ -182,8 +182,8 @@ export default function InvitationCard({ revealed }) {
               transition={{ duration: 1.1, ease: EASE, delay: 0.3 }}
               className="pointer-events-none absolute inset-x-0 top-[1%] mx-auto w-[52%] max-w-[17rem] -rotate-2 drop-shadow-[0_8px_14px_rgba(40,36,14,0.22)]"
             />
-            <motion.img
-              src="/media/floral-sprig.png"
+            <motion.img decoding="async"
+              src="/media/floral-sprig.webp"
               alt=""
               aria-hidden="true"
               initial={reduce ? false : { opacity: 0 }}
@@ -192,7 +192,7 @@ export default function InvitationCard({ revealed }) {
               className="pointer-events-none absolute -right-[6%] top-[2.5%] w-[34%] max-w-[12rem] -rotate-6 drop-shadow-[0_8px_14px_rgba(40,36,14,0.22)]"
             />
             <motion.img
-              src="/media/floral-cluster-bottom-right.png"
+              src="/media/floral-cluster-bottom-right.webp"
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -217,7 +217,7 @@ export default function InvitationCard({ revealed }) {
             />
 
             {/* subtle watermarked botanical wreath behind couple names */}
-            <img
+            <img decoding="async"
               src="/media/floral-wreath-gold.webp"
               alt=""
               aria-hidden="true"
@@ -384,7 +384,7 @@ export default function InvitationCard({ revealed }) {
                       className="pointer-events-none absolute inset-x-6 inset-y-4 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(214,184,126,0.28),transparent_78%)] blur-md"
                     />
                     <img
-                      src="/media/kng-auditorium.png"
+                      src="/media/kng-auditorium.webp"
                       alt="Illustration of KNG Auditorium, Kottakkal"
                       width="1024"
                       height="576"

@@ -15,22 +15,17 @@ export default function SacredVerse() {
   return (
     <section
       aria-label="Quranic verse on marriage"
-      className="relative isolate px-4 pb-0 pt-8 sm:pb-2 sm:pt-12"
+      className="lazy-section relative isolate px-4 pb-14 pt-8 sm:pb-16 sm:pt-12"
     >
-      {/* ambient radial candlelight & flanking botanicals (seamless over continuous paper) */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      {/* ambient radial candlelight & centered wreath (seamless over continuous paper) */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_50%,rgba(182,154,96,0.12),transparent_72%)]" />
         <img
           src="/media/floral-wreath-light.webp"
           alt=""
           loading="lazy"
+          decoding="async"
           className="absolute inset-x-0 top-1/2 mx-auto w-[120vw] max-w-[640px] -translate-y-1/2 opacity-[0.10] sm:w-[46vw]"
-        />
-        <img
-          src="/media/floral-garland-dark.png"
-          alt=""
-          loading="lazy"
-          className="absolute -left-[8%] top-[8%] w-[48vw] max-w-[290px] opacity-[0.36] sm:-left-[2%] sm:w-[21vw]"
         />
       </div>
 
@@ -38,8 +33,27 @@ export default function SacredVerse() {
       <Petals count={6} variant="light" size={[14, 28]} />
 
       <div className="relative mx-auto max-w-[39rem]">
+        {/* hand-painted corner drapes — mass anchored ON the frame's diagonal corners
+            (echoes the invitation card), tucked behind the vellum so the gold border
+            stays continuous; arms hug the edges, never cross the text */}
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -left-[8%] -top-[6%] -z-10 w-[36%] max-w-[15rem] opacity-50"
+        />
+        <img
+          src="/media/floral-garland-dark.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -bottom-[6%] -right-[7%] -z-10 w-[40%] max-w-[16rem] rotate-180 opacity-40"
+        />
         <Reveal y={22}>
-          <div className="relative border border-gold/30 bg-black/25 px-5 py-11 text-center shadow-[0_28px_64px_-32px_rgba(0,0,0,0.75)] backdrop-blur-[2px] sm:px-12 sm:py-14">
+          <div className="relative border border-gold/30 bg-black/35 px-5 py-11 text-center shadow-[0_28px_64px_-32px_rgba(0,0,0,0.75)] backdrop-blur-[2px] sm:px-12 sm:py-14">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-[6px] border border-gold/12"

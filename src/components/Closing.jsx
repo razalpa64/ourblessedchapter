@@ -15,7 +15,7 @@ export default function Closing({ onReplay }) {
   return (
     <footer
       id="closing"
-      className="paper-green relative isolate overflow-hidden px-4 py-16 sm:py-24"
+      className="lazy-section paper-green relative isolate overflow-hidden px-4 py-16 sm:py-24"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_50%,rgba(182,154,96,0.11),transparent_72%)]" />
@@ -27,14 +27,14 @@ export default function Closing({ onReplay }) {
           className="absolute left-1/2 top-[6%] w-[136vw] max-w-[740px] -translate-x-1/2 opacity-[0.14] sm:w-[52vw]"
         />
         <img
-          src="/media/floral-garland-dark.png"
+          src="/media/floral-garland-dark.webp"
           alt=""
           loading="lazy"
           decoding="async"
           className="absolute -bottom-[4%] -left-[8%] w-[58vw] max-w-[340px] -rotate-90 opacity-[0.4] sm:-left-[2%] sm:w-[23vw]"
         />
         <img
-          src="/media/floral-garland-dark.png"
+          src="/media/floral-garland-dark.webp"
           alt=""
           loading="lazy"
           decoding="async"
