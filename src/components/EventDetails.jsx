@@ -106,8 +106,8 @@ export default function EventDetails() {
           <p className="eyebrow text-goldMuted">{wedding.texts.detailsTitle}</p>
           <h2
             id="details-title"
-            className="mt-4 flex flex-col items-center font-script leading-tight text-darkOlive"
-            style={{ fontSize: 'clamp(1.6rem, 5.4vw, 2.5rem)' }}
+            className="mt-4 flex flex-col items-center font-display leading-[1.5] text-darkOlive"
+            style={{ fontSize: 'clamp(1.2rem, 4.5vw, 1.95rem)', letterSpacing: '0.1em' }}
           >
             {wedding.couples.map((c, i) => (
               <span key={c.id} className="flex items-baseline gap-2">

@@ -94,10 +94,10 @@ export default function Countdown() {
             Counting Down to <span className="italic text-champagne/95">Forever</span>
           </h2>
           <Divider className="mt-5" max="max-w-[11rem]" />
-          <p className="mt-5 font-sans text-[0.62rem] uppercase tracking-[0.18em] text-champagne/75">
+          <p className="mt-5 font-sans text-[clamp(0.66rem,2vw,0.76rem)] font-normal uppercase tracking-[0.24em] text-champagne/90">
             {wedding.date.full}
           </p>
-          <p className="mx-auto mt-1 max-w-[34ch] font-sans text-[0.56rem] uppercase leading-relaxed tracking-[0.16em] text-champagne/55">
+          <p className="mx-auto mt-1.5 max-w-[34ch] font-sans text-[clamp(0.58rem,1.8vw,0.68rem)] uppercase leading-relaxed tracking-[0.18em] text-champagne/75">
             Nikkah {wedding.time.nikkahShort} <span aria-hidden="true">·</span> Ceremony {wedding.time.display}
           </p>
         </Reveal>
@@ -139,7 +139,7 @@ export default function Countdown() {
                       className="relative flex min-w-0 flex-col items-center px-1 py-2.5 sm:py-3.5"
                     >
                       <Digit value={u.value} pad={u.pad} reduced={reduce} />
-                      <span className="mt-2.5 font-sans text-[0.48rem] uppercase tracking-[0.12em] text-champagne/75 sm:mt-3 sm:text-[0.58rem] sm:tracking-[0.22em]">
+                      <span className="mt-2.5 font-sans text-[0.54rem] font-normal uppercase tracking-[0.18em] text-champagne/90 sm:mt-3 sm:text-[0.64rem] sm:tracking-[0.26em]">
                         {u.label}
                       </span>
                     </div>
@@ -152,7 +152,7 @@ export default function Countdown() {
 
         {!t.done && (
           <Reveal delay={0.24} y={16} className="mt-8 flex flex-col items-center gap-6 text-center">
-            <p className="mx-auto max-w-[28ch] font-serif text-[clamp(0.85rem,3.1vw,0.98rem)] italic leading-relaxed text-champagne/55">
+            <p className="mx-auto max-w-[28ch] font-serif text-[clamp(0.92rem,3.4vw,1.06rem)] italic leading-relaxed text-champagne/75">
               Every passing moment brings us closer to the blessing.
             </p>
             <button
@@ -180,7 +180,7 @@ function Digit({ value, pad, reduced }) {
     <span
       className="relative flex items-center justify-center overflow-hidden font-display font-normal tabular-nums text-ivory"
       style={{
-        fontSize: 'clamp(1.8rem, 9vw, 3.2rem)',
+        fontSize: 'clamp(2.1rem, 10.4vw, 3.55rem)',
         lineHeight: 1.08,
         height: '1.2em',
       }}

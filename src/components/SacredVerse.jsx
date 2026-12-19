@@ -63,8 +63,12 @@ export default function SacredVerse() {
               <p
                 dir="rtl"
                 lang="ar"
-                className="mx-auto font-arabic leading-[2.1] text-champagne"
-                style={{ fontSize: 'clamp(1.04rem, 4vw, 1.52rem)', textWrap: 'balance' }}
+                className="mx-auto font-arabic leading-[2.25] text-[#F1E7D2]"
+                style={{
+                  fontSize: 'clamp(1.2rem, 4.8vw, 1.8rem)',
+                  textWrap: 'balance',
+                  textShadow: '0 2px 18px rgba(0,0,0,0.5)',
+                }}
               >
                 <span className="block">{wedding.arabic.ayahLines[0]}</span>
                 <span className="block mt-1">{wedding.arabic.ayahLines[1]}</span>
@@ -77,14 +81,16 @@ export default function SacredVerse() {
 
             {/* English meaning */}
             <Reveal delay={0.24} y={12} className="mt-5">
-              <p className="mx-auto max-w-[38ch] font-serif text-[clamp(0.95rem,3.4vw,1.12rem)] italic leading-[1.85] text-ivory/88">
+              <p className="mx-auto max-w-[40ch] font-serif text-[clamp(1rem,3.9vw,1.26rem)] italic leading-[1.9] text-ivory/95">
                 “{wedding.arabic.ayahTranslation}”
               </p>
             </Reveal>
 
             <Reveal delay={0.32} y={8} className="mt-6 flex flex-col items-center gap-3">
               <Divider max="max-w-[7rem]" color="rgba(182,154,96,0.5)" />
-              <p className="eyebrow text-gold/90">{wedding.arabic.ayahRef}</p>
+              <p className="eyebrow font-caps text-gold" style={{ fontSize: '0.64rem', letterSpacing: '0.32em' }}>
+                {wedding.arabic.ayahRef}
+              </p>
             </Reveal>
           </div>
         </Reveal>

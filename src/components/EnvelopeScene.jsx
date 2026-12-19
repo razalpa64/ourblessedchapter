@@ -27,11 +27,11 @@ const SILK = [0.28, 0.85, 0.32, 1]
  *   1.08s sealBreak   — wax halves split apart and tumble with golden flecks
  *   1.42s flapOpen    — header lifts away; 3D flap folds open (-174deg), revealing
  *                       the emerald botanical liner & pocket mouth
- *   2.25s letterRise  — arched ivory card slides smoothly UP out of the pocket
+ *   2.15s letterRise  — arched ivory card slides smoothly UP out of the pocket
  *                       while remaining visibly tucked at its base (NO floating gap!)
- *   3.20s exit        — envelope sinks away below while the card blooms seamlessly
- *                       into the full InvitationCard
- *   4.05s onComplete  — unmounts scene & focuses #invitation
+ *   3.45s exit        — after a readable hold, the envelope sinks away below while
+ *                       the card blooms seamlessly into the full InvitationCard
+ *   4.33s onComplete  — unmounts scene & focuses #invitation
  */
 export default function EnvelopeScene({ onComplete, onReveal }) {
   const reduce = useReducedMotion()
@@ -84,12 +84,12 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
     at(1080, () => setStage('sealBreak'))
     at(1420, () => setStage('flapOpen'))
     at(1840, () => setFlapBehind(true))
-    at(2250, () => setStage('letterRise'))
-    at(3200, () => {
+    at(2150, () => setStage('letterRise'))
+    at(3450, () => {
       setStage('exit')
       onReveal?.()
     })
-    at(4080, () => onComplete())
+    at(4330, () => onComplete())
   }, [busy, stage, reduce, onComplete, onReveal])
 
   const bowPhase =
@@ -182,10 +182,14 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
                   </span>
                 )}
                 <span
-                  className="text-[clamp(1.02rem,4.4vw,1.9rem)] tracking-[0.1em]"
-                  style={{ fontFamily: "'Pinyon Script', cursive", fontSize: 'clamp(1.2rem,4.9vw,2.5rem)', letterSpacing: '0.04em', lineHeight: 1.35 }}
+                  className="font-display text-[clamp(1rem,4.4vw,1.9rem)] tracking-[0.1em]"
+                  style={{ lineHeight: 1.5, textShadow: '0 2px 16px rgba(0,0,0,0.55)' }}
                 >
-                  {c.brideDisplay} <span className="text-gold">&amp;</span> {c.groomDisplay}
+                  {c.brideDisplay}{' '}
+                  <span className="font-script text-gold" style={{ letterSpacing: 0, fontSize: '1.18em' }}>
+                    &amp;
+                  </span>{' '}
+                  {c.groomDisplay}
                 </span>
               </span>
             ))}
@@ -193,7 +197,7 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
 
           <Divider className="mt-2.5 sm:mt-3" max="max-w-[11rem]" />
 
-          <p className="mt-2.5 font-sans text-[clamp(0.52rem,0.82vw,0.62rem)] uppercase tracking-[0.34em] text-champagne/80">
+          <p className="mt-3 font-sans text-[clamp(0.6rem,1.5vw,0.7rem)] font-normal uppercase tracking-[0.38em] text-champagne/90">
             {wedding.date.weekdayDisplay} · {wedding.date.day}{' '}
             {wedding.date.monthDisplay} {wedding.date.year}
           </p>
@@ -673,10 +677,14 @@ function LetterFace({ visible }) {
               <span aria-hidden="true" className="my-[0.18em] h-px w-[3.4em] bg-gold/45" />
             )}
             <p
-              className="font-script text-darkOlive"
-              style={{ fontSize: '1.5em', lineHeight: 1.45 }}
+              className="font-display text-darkOlive"
+              style={{ fontSize: '1.06em', letterSpacing: '0.07em', lineHeight: 1.6 }}
             >
-              {c.brideDisplay} <span className="text-gold">&amp;</span> {c.groomDisplay}
+              {c.brideDisplay}{' '}
+              <span className="font-script text-gold" style={{ letterSpacing: 0 }}>
+                &amp;
+              </span>{' '}
+              {c.groomDisplay}
             </p>
           </span>
         ))}
@@ -684,8 +692,8 @@ function LetterFace({ visible }) {
         <div aria-hidden="true" className="mt-[0.55em] h-px w-[4em] bg-gold/45" />
 
         <p
-          className="mt-[0.45em] font-sans uppercase text-darkOlive/75"
-          style={{ fontSize: '0.39em', letterSpacing: '0.22em' }}
+          className="mt-[0.45em] font-sans uppercase text-darkOlive/85"
+          style={{ fontSize: '0.45em', letterSpacing: '0.24em' }}
         >
           {wedding.date.weekdayDisplay} · {wedding.date.day}{' '}
           {wedding.date.monthDisplay} {wedding.date.year}

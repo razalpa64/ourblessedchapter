@@ -477,8 +477,8 @@ function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }
         className="flex flex-col items-center text-[#2b2213]"
       >
         <span
-          className="font-script font-normal leading-[1.28]"
-          style={{ fontSize: 'clamp(1.7rem, 7vw, 2.75rem)', letterSpacing: '0.02em' }}
+          className="font-display font-normal leading-[1.4]"
+          style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
         >
           {couple.brideDisplay}
         </span>
@@ -510,8 +510,8 @@ function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }
         </span>
 
         <span
-          className="balance font-script font-normal leading-[1.28]"
-          style={{ fontSize: 'clamp(1.7rem, 7vw, 2.75rem)', letterSpacing: '0.02em' }}
+          className="balance font-display font-normal leading-[1.4]"
+          style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
         >
           {couple.groomDisplay}
         </span>

@@ -109,10 +109,14 @@ export default function Closing({ onReplay }) {
                     </span>
                   )}
                   <p
-                    className="font-script text-champagne"
-                    style={{ fontSize: 'clamp(1.5rem, 6vw, 2.1rem)', lineHeight: 1.5 }}
+                    className="font-display text-champagne"
+                    style={{ fontSize: 'clamp(1.1rem, 4.7vw, 1.7rem)', letterSpacing: '0.12em', lineHeight: 1.6 }}
                   >
-                    {c.brideDisplay} <span className="text-gold">&amp;</span> {c.groomDisplay}
+                    {c.brideDisplay}{' '}
+                    <span className="font-script text-gold" style={{ letterSpacing: 0, fontSize: '1.2em' }}>
+                      &amp;
+                    </span>{' '}
+                    {c.groomDisplay}
                   </p>
                 </span>
               ))}
