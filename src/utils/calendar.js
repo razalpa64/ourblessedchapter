@@ -17,14 +17,14 @@ export function downloadWeddingCalendar() {
       start: '20270117T033000Z', // 09:00 IST
       duration: 'PT1H',
       summary: `Nikkah — ${coupleLine}`,
-      description: `Nikkah: ${wedding.time.nikkah} — ${coupleLine}`,
+      description: `Nikkah: ${wedding.time.nikkah} — ${coupleLine}. Each celebration includes its own nikkah and ceremony, held back to back.`,
     },
     {
       uid: 'ceremony-20270117@invitation',
       start: '20270117T050000Z', // 11:00 IST
       duration: 'PT3H',
       summary: `Wedding Ceremony — ${coupleLine}`,
-      description: `Wedding Ceremony: ${wedding.time.ceremony} — ${coupleLine}`,
+      description: `Wedding Ceremony: ${wedding.time.ceremony} — ${coupleLine}. Each celebration includes its own nikkah and ceremony, held back to back.`,
     },
   ]
 

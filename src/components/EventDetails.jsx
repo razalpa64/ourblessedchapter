@@ -125,6 +125,10 @@ export default function EventDetails() {
             ))}
           </h2>
           <Flourish className="mt-5 h-3 w-[10rem] text-gold" />
+          <p className="mt-5 max-w-[42ch] font-serif text-[clamp(0.92rem,3.4vw,1.05rem)] italic leading-relaxed text-darkOlive/72">
+            Each celebration includes its own nikkah and ceremony — held back to back on the
+            same day.
+          </p>
         </Reveal>
 
         <div className="mx-auto mt-12 grid max-w-[38rem] gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">

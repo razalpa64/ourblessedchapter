@@ -330,6 +330,10 @@ export default function InvitationCard({ revealed }) {
                         </p>
                       </div>
                     </div>
+
+                    <p className="mt-3 text-center font-serif text-[clamp(0.72rem,2.7vw,0.82rem)] italic leading-snug text-darkOlive/60">
+                      Both celebrations — each with its own nikkah &amp; ceremony, held back to back
+                    </p>
                   </div>
                 </Reveal>
               </RevealGate>
