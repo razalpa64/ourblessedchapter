@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { Heart, RotateCcw } from 'lucide-react'
-import { wedding } from '../data/wedding'
+import { Globe, Heart, RotateCcw } from 'lucide-react'
+import { credits, wedding } from '../data/wedding'
 import { CornerCurl, Divider, Flourish, Motif } from './Ornaments'
 import { Reveal } from './Reveal'
 import Petals from './Petals'
@@ -160,7 +160,77 @@ export default function Closing({ onReplay }) {
             )}
           </div>
         </Reveal>
+
+        {/* studio credit — site & socials for guests who want one of their own */}
+        <Reveal delay={0.44} y={12} className="mt-9 sm:mt-11">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <span aria-hidden="true" className="flex items-center gap-3 text-gold/50">
+              <span className="h-px w-9 bg-gold/25" />
+              <span className="font-serif text-[0.6rem] italic">◆</span>
+              <span className="h-px w-9 bg-gold/25" />
+            </span>
+
+            <p className="font-sans text-[0.5rem] uppercase tracking-[0.4em] text-champagne/55">
+              {credits.eyebrow}
+            </p>
+            <p
+              className="font-display text-gold"
+              style={{ fontSize: 'clamp(0.74rem, 3vw, 0.88rem)', letterSpacing: '0.34em' }}
+            >
+              {credits.studio.toUpperCase()}
+            </p>
+
+            <div className="mt-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+              <a
+                href={credits.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.54rem] uppercase tracking-[0.22em] text-champagne/75 transition-colors duration-300 hover:text-champagne"
+              >
+                <Globe
+                  className="h-3.5 w-3.5 text-gold/85 transition-colors duration-300 group-hover:text-gold"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span className="underline decoration-gold/40 decoration-1 underline-offset-4">
+                  {credits.siteLabel}
+                </span>
+              </a>
+              <a
+                href={credits.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.54rem] uppercase tracking-[0.22em] text-champagne/75 transition-colors duration-300 hover:text-champagne"
+              >
+                <InstagramGlyph className="h-3.5 w-3.5 text-gold/85 transition-colors duration-300 group-hover:text-gold" />
+                <span className="underline decoration-gold/40 decoration-1 underline-offset-4">
+                  {credits.instagramHandle}
+                </span>
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </footer>
+  )
+}
+
+/* lucide dropped brand icons — hand-drawn Instagram glyph, stroke-matched */
+function InstagramGlyph({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
   )
 }

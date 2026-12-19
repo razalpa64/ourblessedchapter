@@ -111,6 +111,17 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encode
   wedding.mapsQuery
 )}`
 
+/* the studio behind this invitation — shown in the footer so guests who
+   love the design can find more of this work */
+export const credits = {
+  studio: 'Invytra Events',
+  eyebrow: 'Invitation crafted by',
+  site: 'https://events.invytra.in',
+  siteLabel: 'events.invytra.in',
+  instagram: 'https://www.instagram.com/invytra_events/',
+  instagramHandle: '@invytra_events',
+}
+
 /* live map — the browser geocodes the venue address with OpenStreetMap
    Nominatim (viewbox-biased to Kottakkal) and drops the pin on the real
    building; the town-centre point below is a verified published fallback
