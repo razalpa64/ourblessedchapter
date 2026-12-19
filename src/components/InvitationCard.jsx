@@ -230,10 +230,16 @@ export default function InvitationCard({ revealed }) {
               className="pointer-events-none absolute -bottom-[4%] -right-[3%] w-[58%] max-w-[21.5rem] drop-shadow-[0_10px_18px_rgba(40,36,14,0.28)] sm:-bottom-[3%] sm:-right-[7%]"
               style={{
                 y: cardFloralB,
-                /* the art file has foliage flush against its canvas top edge —
-                   feather it so no hard cut line shows through the bouquet */
-                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 16%)',
-                maskImage: 'linear-gradient(to bottom, transparent 0%, #000 16%)',
+                /* the art file has foliage flush against its canvas TOP and RIGHT
+                   edges (alpha 255) — feather both so no hard cut lines show
+                   through the bouquet; left edge lightly (stems, alpha ~180);
+                   bottom already fades to transparent in the art itself */
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, transparent 0%, #000 16%), linear-gradient(to right, transparent 0%, #000 5%, #000 89%, transparent 100%)',
+                maskImage:
+                  'linear-gradient(to bottom, transparent 0%, #000 16%), linear-gradient(to right, transparent 0%, #000 5%, #000 89%, transparent 100%)',
+                WebkitMaskComposite: 'source-in',
+                maskComposite: 'intersect',
               }}
             />
 
