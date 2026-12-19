@@ -10,7 +10,6 @@ export default function WaxSeal({
   left = 'S',
   right = 'F',
   initials,
-  cracked = false,
 }) {
   const raw = useId().replace(/:/g, '')
   const ids = {
@@ -126,27 +125,6 @@ export default function WaxSeal({
 
       {/* specular highlight */}
       <ellipse cx="45" cy="33" rx="16" ry="9.5" fill="#FFF8E6" opacity="0.14" transform="rotate(-24 45 33)" />
-
-      {/* hairline wax crack when unsealing */}
-      {cracked && (
-        <g>
-          <path
-            d="M62 14 L56 29 L64 44 L55 60 L63 75 L57 90 L61 103"
-            stroke="#3C270D"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M62.8 14 L56.8 29 L64.8 44 L55.8 60 L63.8 75 L57.8 90 L61.8 103"
-            stroke="#FFF2CF"
-            strokeOpacity="0.6"
-            strokeWidth="0.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </g>
-      )}
     </svg>
   )
 }
