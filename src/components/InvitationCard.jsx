@@ -477,20 +477,24 @@ export default function InvitationCard({ revealed }) {
 }
 
 /**
- * One couple on the card — the two names chained by a single gold
- * ampersand with nothing in between, parentage kept as a quiet footnote
- * under the pair, so each bride–groom unit reads in one glance.
+ * One couple on the card — each parentage line hugs the name it belongs
+ * to (daughter-of under the bride, son-of under the groom), with the
+ * gold ampersand hinging the two groups so the pair still reads as one.
  * Rendered twice: two wedding functions on the same day.
  */
 function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }) {
   const EASE_INNER = [0.22, 1, 0.36, 1]
+  const parentStyle = {
+    fontSize: 'clamp(0.8rem,3vw,0.94rem)',
+    letterSpacing: '0.03em',
+  }
   return (
     <Reveal delay={delay} y={10} duration={0.8} className="mt-4 w-full">
       <Tag
         id={titleId}
         className="flex flex-col items-center text-[#2b2213]"
       >
-        {/* the pair — bride, ampersand, groom: one unbroken name chain */}
+        {/* bride + her parentage, bound tight */}
         <span className="flex flex-col items-center">
           <span
             className="font-display font-normal leading-[1.35]"
@@ -498,30 +502,38 @@ function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }
           >
             {couple.brideDisplay}
           </span>
-          <motion.span
-            aria-hidden="true"
-            className="font-script text-gold"
-            style={{ fontSize: 'clamp(1.7rem, 6vw, 2.4rem)', lineHeight: 1.15 }}
-            initial={reduce ? false : { opacity: 0, y: 5 }}
-            animate={revealed ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.9, ease: EASE_INNER, delay: delay + 0.3 }}
+          <span
+            className="mt-0.5 font-serif italic text-darkOlive/65"
+            style={parentStyle}
           >
-            &amp;
-          </motion.span>
+            {couple.brideParents}
+          </span>
+        </span>
+
+        {/* gold hinge between the two groups */}
+        <motion.span
+          aria-hidden="true"
+          className="my-1.5 font-script text-gold"
+          style={{ fontSize: 'clamp(1.7rem, 6vw, 2.4rem)', lineHeight: 1.15 }}
+          initial={reduce ? false : { opacity: 0, y: 5 }}
+          animate={revealed ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, ease: EASE_INNER, delay: delay + 0.3 }}
+        >
+          &amp;
+        </motion.span>
+
+        {/* groom + his parentage, bound tight */}
+        <span className="flex flex-col items-center">
           <span
             className="balance font-display font-normal leading-[1.35]"
             style={{ fontSize: 'clamp(1.3rem, 5.6vw, 2.1rem)', letterSpacing: '0.1em' }}
           >
             {couple.groomDisplay}
           </span>
-        </span>
-
-        {/* parentage — quiet footnote under the pair, bride's line first */}
-        <span className="mt-2.5 flex flex-col items-center gap-1">
-          <span className="font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/65">
-            {couple.brideParents}
-          </span>
-          <span className="font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/65">
+          <span
+            className="mt-0.5 font-serif italic text-darkOlive/65"
+            style={parentStyle}
+          >
             {couple.groomParents}
           </span>
         </span>
