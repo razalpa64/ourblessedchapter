@@ -32,7 +32,7 @@ export default function Petals({ count = 7, variant = 'light', className = '', s
   const src =
     variant === 'gold'
       ? '/media/floral-bloom-gold.webp'
-      : '/media/floral-bloom-light.webp'
+      : '/media/petal.png'
 
   return (
     <div

@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <title>OG</title>
     <link rel="stylesheet" href="../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/pinyon-script/400.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/cinzel/400.css" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1200px; height: 630px; overflow: hidden; }
@@ -18,8 +20,8 @@
       .frame { position: absolute; inset: 18px; border: 1px solid rgba(182,154,96,.32); }
       .frame2 { position: absolute; inset: 26px; border: 1px solid rgba(182,154,96,.14); }
       .bot { position: absolute; pointer-events: none; }
-      .bot-l { left: -60px; top: 10px; width: 420px; opacity: .26; }
-      .bot-r { right: -70px; bottom: -30px; width: 440px; opacity: .24; transform: rotate(172deg); }
+      .bot-l { left: -70px; top: -60px; width: 470px; opacity: .92; }
+      .bot-r { right: -80px; bottom: -70px; width: 480px; opacity: .92; }
       .glow {
         position: absolute; inset: 0;
         background: radial-gradient(70% 60% at 50% 45%, rgba(96,118,92,.28), transparent 70%);
@@ -38,10 +40,13 @@
         letter-spacing: .34em; color: #b69a60;
       }
       h1 {
-        margin-top: 26px; font-family: 'Playfair Display', serif; font-weight: 400;
-        font-size: 62px; letter-spacing: .07em; line-height: 1.18; color: #f6efe2;
+        margin-top: 18px; font-family: 'Pinyon Script', cursive; font-weight: 400;
+        font-size: 66px; letter-spacing: .02em; line-height: 1.32; color: #f6efe2;
       }
-      h1 .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .74em; color: #b69a60; letter-spacing: 0; }
+      h1 .amp { color: #b69a60; }
+      h1 .two { display: block; font-size: 54px; margin-top: 6px; }
+      h1 .diamond { display: block; font-family: 'Cinzel', serif; font-size: 16px; color: rgba(182,154,96,.85); margin: 2px 0; }
+      .caps { font-family: 'Cinzel', serif; }
       .rule { margin-top: 30px; width: 220px; height: 1px; background: linear-gradient(90deg, transparent, rgba(182,154,96,.8), transparent); position: relative; }
       .rule::after {
         content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
@@ -56,18 +61,21 @@
   </head>
   <body>
     <div class="glow"></div>
-    <img class="bot bot-l" src="../public/media/floral-champagne.webp" alt="" />
-    <img class="bot bot-r" src="../public/media/olive-light.webp" alt="" />
+    <img class="bot bot-l" src="../public/media/floral-cluster-top-left.png" alt="" />
+    <img class="bot bot-r" src="../public/media/floral-cluster-bottom-right.png" alt="" />
     <div class="frame"></div>
     <div class="frame2"></div>
 
     <div class="inner">
       <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <p class="eyebrow">Together with their families</p>
-      <div class="monogram">S · F</div>
-      <h1>Sifna K <span class="amp">&amp;</span> Mohammed Fazil</h1>
+      <p class="eyebrow caps">Together with their families</p>
+      <div class="monogram">S · F &nbsp;·&nbsp; S · A</div>
+      <h1>Sifna K <span class="amp">&amp;</span> Mohammed Fazil
+        <span class="diamond">◆</span>
+        <span class="two">Safna <span class="amp">&amp;</span> Ameer</span>
+      </h1>
       <div class="rule"></div>
-      <p class="date">Sunday, 17 January 2027 · 11:00 AM</p>
+      <p class="date">Sunday, 17 January 2027 · Two Functions</p>
       <p class="venue">KNG Auditorium · Kottakkal, Kerala</p>
     </div>
   </body>

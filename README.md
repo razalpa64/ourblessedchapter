@@ -1,9 +1,10 @@
-# Sifna K & Mohammed Fazil — Digital Wedding Invitation
+# Sifna K & Mohammed Fazil · Safna & Ameer — Digital Wedding Invitation
 
-A luxury, single-page digital invitation: a sealed ivory envelope that the guest physically
-opens — the satin ribbon unties and slips away, the wax seal cracks, the flap folds back on its
-deep-green lining, and the invitation rises out of the pocket while the envelope settles into
-shadow — then unfolds into the full invitation, countdown, event details and closing blessing.
+A luxury, single-page digital invitation for **two functions on the same day** (Sunday,
+17 January 2027): a sealed ivory envelope that the guest physically
+opens — the satin ribbon unties and slips away, the wax seal (stamped S·F · S·A) cracks, the flap folds back on its
+deep-green damask lining, and the invitation rises out of the pocket while the envelope settles into
+shadow — then unfolds into the full invitation (both couples), countdown, event details and closing blessing.
 
 Built with **React + Vite + Tailwind CSS + Framer Motion**, deployable to Netlify as-is.
 

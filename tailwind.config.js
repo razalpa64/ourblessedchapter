@@ -16,6 +16,8 @@ export default {
       },
       fontFamily: {
         display: ['"Playfair Display"', 'Georgia', 'serif'],
+        script: ['"Pinyon Script"', '"Segoe Script"', 'cursive'],
+        caps: ['Cinzel', '"Playfair Display"', 'Georgia', 'serif'],
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['Montserrat', 'system-ui', 'sans-serif'],
         arabic: ['Amiri', '"Cormorant Garamond"', 'serif'],

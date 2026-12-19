@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { CalendarCheck, CalendarPlus, MapPin } from 'lucide-react'
 import { wedding } from '../data/wedding'
 import { downloadWeddingCalendar } from '../utils/calendar'
-import { CornerCurl, Divider, Flourish, Monogram, Motif, Sprig, VineEdge } from './Ornaments'
+import { CornerCurl, Divider, Flourish, Motif, Sprig, VineEdge } from './Ornaments'
 import { Reveal, RevealGate } from './Reveal'
 import Petals from './Petals'
 import GoldMotes from './GoldMotes'
@@ -89,31 +89,31 @@ export default function InvitationCard({ revealed }) {
             initial={reduce ? false : { opacity: 0, scale: 0.96 }}
             animate={revealed ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.9, ease: EASE }}
-            className="paper-ivory relative w-full max-w-[35.5rem] overflow-hidden shadow-card"
+            className="paper-ivory relative w-full max-w-[35.5rem] shadow-card"
             style={{
               borderRadius: '999px 999px 10px 10px',
               paddingInline: 'clamp(1.2rem, 5.2vw, 2.9rem)',
-              paddingTop: 'clamp(7.2rem, 27vw, 10.6rem)',
+              paddingTop: 'clamp(9.4rem, 34vw, 12.8rem)',
               paddingBottom: 'clamp(3.6rem, 11.5vw, 4.5rem)',
               willChange: 'transform, opacity',
               boxShadow:
-                '0 46px 95px -34px rgba(6, 12, 8, 0.76), 0 14px 34px -22px rgba(6, 12, 8, 0.52), inset 0 0 64px rgba(180,160,120,0.14)',
+                '0 0 0 1.5px rgba(58,52,26,0.85), 0 46px 95px -34px rgba(6, 12, 8, 0.76), 0 14px 34px -22px rgba(6, 12, 8, 0.52), inset 0 0 64px rgba(180,160,120,0.14)',
             }}
           >
-            {/* inner double gold arch borders */}
+            {/* inner double gold arch borders — dark outer keyline, gold edge, gold inner rule */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute border border-gold/45"
+              className="pointer-events-none absolute border border-gold/60"
               style={{
-                inset: 'clamp(0.42rem, 1.6vw, 0.75rem)',
+                inset: 'clamp(0.5rem, 1.8vw, 0.85rem)',
                 borderRadius: '999px 999px 5px 5px',
               }}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute border border-gold/20"
+              className="pointer-events-none absolute border border-gold/30"
               style={{
-                inset: 'clamp(0.65rem, 2.3vw, 1.05rem)',
+                inset: 'clamp(0.85rem, 2.9vw, 1.3rem)',
                 borderRadius: '999px 999px 3px 3px',
               }}
             />
@@ -149,27 +149,61 @@ export default function InvitationCard({ revealed }) {
               )}
             </div>
 
-            {/* ——— bespoke floral arch crown with gentle bloom & living breath ——— */}
+            {/* ——— hand-painted anemone & jasmine clusters draped over the arch ——— */}
             <motion.img
-              src="/media/floral-arch-crown.png"
+              src="/media/floral-cluster-top-left.png"
               alt=""
               aria-hidden="true"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={
                 revealed
                   ? {
-                      opacity: 0.94,
+                      opacity: 1,
                       scale: 1,
-                      rotate: reduce ? 0 : [-0.35, 0.35, -0.35],
+                      rotate: reduce ? 0 : [-0.4, 0.4, -0.4],
                     }
                   : {}
               }
               transition={{
-                opacity: { duration: 0.85, ease: EASE },
-                scale: { duration: 0.95, ease: EASE },
-                rotate: { duration: 11, repeat: Infinity, ease: 'easeInOut' },
+                opacity: { duration: 0.9, ease: EASE, delay: 0.15 },
+                scale: { duration: 1, ease: EASE, delay: 0.15 },
+                rotate: { duration: 12, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute inset-x-0 top-[0.8rem] mx-auto w-[84%] max-w-[28.5rem] sm:top-[1.1rem]"
+              className="pointer-events-none absolute -left-[7%] -top-[5%] w-[58%] max-w-[21rem] drop-shadow-[0_10px_18px_rgba(40,36,14,0.28)] sm:-left-[6%] sm:-top-[4%]"
+              style={{ y: cardFloralA }}
+            />
+            <motion.img
+              src="/media/floral-sprig.png"
+              alt=""
+              aria-hidden="true"
+              initial={reduce ? false : { opacity: 0 }}
+              animate={revealed ? { opacity: 1 } : {}}
+              transition={{ duration: 1, ease: EASE, delay: 0.4 }}
+              className="pointer-events-none absolute -right-[6%] top-[2.5%] w-[34%] max-w-[12rem] -rotate-6 drop-shadow-[0_8px_14px_rgba(40,36,14,0.22)]"
+            />
+            <motion.img
+              src="/media/floral-cluster-bottom-right.png"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+              animate={
+                revealed
+                  ? {
+                      opacity: 1,
+                      scale: 1,
+                      rotate: reduce ? 0 : [0.35, -0.35, 0.35],
+                    }
+                  : {}
+              }
+              transition={{
+                opacity: { duration: 0.9, ease: EASE, delay: 0.3 },
+                scale: { duration: 1, ease: EASE, delay: 0.3 },
+                rotate: { duration: 13, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="pointer-events-none absolute -bottom-[4%] -right-[8%] w-[58%] max-w-[21.5rem] drop-shadow-[0_10px_18px_rgba(40,36,14,0.28)] sm:-bottom-[3%] sm:-right-[7%]"
+              style={{ y: cardFloralB }}
             />
 
             {/* subtle watermarked botanical wreath behind couple names */}
@@ -183,16 +217,8 @@ export default function InvitationCard({ revealed }) {
             <div className="relative flex flex-col items-center text-center">
               {/* ABOVE-THE-FOLD REVEAL (fast tight stagger so card is alive right as curtain clears) */}
               <RevealGate active={revealed} eager>
-                <Reveal delay={0.04} y={8} duration={0.7} className="relative">
-                  <Monogram left={wedding.initials.left} right={wedding.initials.right} size="md" />
-                </Reveal>
-
-                <Reveal delay={0.08} y={6} duration={0.7} className="mt-3 w-full">
-                  <Divider max="max-w-[9.5rem] mx-auto" />
-                </Reveal>
-
                 {/* bismillah + English meaning */}
-                <Reveal delay={0.12} y={8} duration={0.75} className="mt-4">
+                <Reveal delay={0.04} y={8} duration={0.75} className="relative">
                   <p
                     dir="rtl"
                     lang="ar"
@@ -210,73 +236,53 @@ export default function InvitationCard({ revealed }) {
                   </p>
                 </Reveal>
 
-                <Reveal delay={0.16} y={6} duration={0.7} className="mt-5">
-                  <p className="eyebrow text-darkOlive/60">{wedding.texts.withFamilies}</p>
+                <Reveal delay={0.08} y={6} duration={0.7} className="mt-3 w-full">
+                  <Divider max="max-w-[9.5rem] mx-auto" />
                 </Reveal>
 
-                {/* ——— couple & parents: the romantic heart of the card ——— */}
-                <Reveal delay={0.2} y={10} duration={0.8} className="mt-4 w-full">
-                  <h1
-                    id="invitation-title"
-                    className="flex flex-col items-center text-darkOlive"
+                <Reveal delay={0.12} y={6} duration={0.7} className="mt-5">
+                  <p
+                    className="eyebrow font-caps text-darkOlive/60"
+                    style={{ fontSize: 'clamp(0.57rem, 2.7vw, 0.7rem)', letterSpacing: '0.42em' }}
                   >
-                    <span
-                      className="font-display font-normal leading-[1.1] tracking-[0.08em] sm:tracking-[0.13em]"
-                      style={{ fontSize: 'clamp(1.38rem, 6.4vw, 2.65rem)' }}
-                    >
-                      {wedding.brideDisplay}
-                    </span>
-                    <span className="mt-1.5 font-serif text-[clamp(0.84rem,3.2vw,0.98rem)] italic tracking-[0.03em] text-darkOlive/72">
-                      {wedding.brideParents}
-                    </span>
-
-                    <span className="my-3.5 flex items-center gap-3">
-                      <motion.span
-                        aria-hidden="true"
-                        className="h-px w-9 origin-right bg-gold/50"
-                        initial={reduce ? false : { scaleX: 0 }}
-                        animate={revealed ? { scaleX: 1 } : {}}
-                        transition={{ duration: 1.1, ease: EASE, delay: 0.45 }}
-                      />
-                      <span
-                        className="font-serif italic text-goldMuted"
-                        style={{ fontSize: 'clamp(1.18rem, 4.4vw, 1.68rem)', lineHeight: 1 }}
-                      >
-                        &amp;
-                      </span>
-                      <motion.span
-                        aria-hidden="true"
-                        className="h-px w-9 origin-left bg-gold/50"
-                        initial={reduce ? false : { scaleX: 0 }}
-                        animate={revealed ? { scaleX: 1 } : {}}
-                        transition={{ duration: 1.1, ease: EASE, delay: 0.45 }}
-                      />
-                    </span>
-
-                    <span
-                      className="balance font-display font-normal leading-[1.1] tracking-[0.08em] sm:tracking-[0.13em]"
-                      style={{ fontSize: 'clamp(1.38rem, 6.4vw, 2.65rem)' }}
-                    >
-                      {wedding.groomDisplay}
-                    </span>
-                    <span className="mt-1.5 font-serif text-[clamp(0.84rem,3.2vw,0.98rem)] italic tracking-[0.03em] text-darkOlive/72">
-                      {wedding.groomParents}
-                    </span>
-                  </h1>
+                    {wedding.texts.withFamilies}
+                  </p>
                 </Reveal>
 
-                <Reveal delay={0.24} y={10} duration={0.75} className="mt-5 w-full">
+                {/* ——— the two couples of the day ——— */}
+                <Couple
+                  couple={wedding.couples[0]}
+                  delay={0.2}
+                  as="h1"
+                  titleId="invitation-title"
+                  reduce={reduce}
+                  revealed={revealed}
+                />
+
+                <Reveal delay={0.26} y={6} duration={0.7} className="mt-6 w-full">
+                  <Divider max="max-w-[7.5rem] mx-auto" color="rgba(182,154,96,0.55)" />
+                </Reveal>
+
+                <Couple
+                  couple={wedding.couples[1]}
+                  delay={0.32}
+                  as="h2"
+                  reduce={reduce}
+                  revealed={revealed}
+                />
+
+                <Reveal delay={0.38} y={10} duration={0.75} className="mt-5 w-full">
                   <p className="mx-auto max-w-[26ch] font-serif text-[clamp(0.94rem,3.5vw,1.1rem)] italic leading-relaxed text-darkOlive/80">
                     {wedding.texts.request}
                   </p>
                 </Reveal>
 
-                <Reveal delay={0.28} y={8} duration={0.75} className="mt-6 w-full">
+                <Reveal delay={0.42} y={8} duration={0.75} className="mt-6 w-full">
                   <Flourish className="mx-auto h-3 w-[10rem] text-gold" />
                 </Reveal>
 
                 {/* ——— date & schedule architectural plaque ——— */}
-                <Reveal delay={0.32} y={10} duration={0.8} className="mt-6 w-full">
+                <Reveal delay={0.46} y={10} duration={0.8} className="mt-6 w-full">
                   <div className="relative mx-auto max-w-[26.5rem] border border-gold/35 bg-white/35 px-2.5 py-4 shadow-[inset_0_0_24px_rgba(182,154,96,0.08)] sm:px-5">
                     <CornerCurl className="pointer-events-none absolute left-1 top-1 h-4 w-4 text-gold/45" />
                     <CornerCurl className="pointer-events-none absolute right-1 top-1 h-4 w-4 text-gold/45 [transform:scaleX(-1)]" />
@@ -285,7 +291,7 @@ export default function InvitationCard({ revealed }) {
 
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center">
                       <div className="whitespace-nowrap pr-2 text-right sm:pr-3">
-                        <p className="eyebrow text-darkOlive/70">{wedding.date.weekdayDisplay}</p>
+                        <p className="eyebrow font-caps text-darkOlive/70" style={{ fontSize: '0.68rem', letterSpacing: '0.3em' }}>{wedding.date.weekdayDisplay}</p>
                         <p className="mt-1.5 font-sans text-[0.52rem] uppercase tracking-[0.28em] text-darkOlive/50">
                           {wedding.date.year}
                         </p>
@@ -298,11 +304,11 @@ export default function InvitationCard({ revealed }) {
                         >
                           {wedding.date.day}
                         </p>
-                        <p className="mt-1.5 eyebrow text-goldMuted">{wedding.date.monthDisplay}</p>
+                        <p className="mt-1.5 eyebrow font-caps text-goldMuted" style={{ fontSize: '0.7rem', letterSpacing: '0.3em' }}>{wedding.date.monthDisplay}</p>
                       </div>
 
                       <div className="whitespace-nowrap pl-2 text-left sm:pl-3">
-                        <p className="eyebrow text-darkOlive/70">{wedding.time.display}</p>
+                        <p className="eyebrow font-caps text-darkOlive/70" style={{ fontSize: '0.68rem', letterSpacing: '0.24em' }}>{wedding.time.display}</p>
                         <p className="mt-1.5 font-sans text-[0.52rem] uppercase tracking-[0.28em] text-darkOlive/50">
                           IST
                         </p>
@@ -312,18 +318,22 @@ export default function InvitationCard({ revealed }) {
                     {/* Nikkah & Wedding Ceremony times */}
                     <div className="mt-4 grid grid-cols-2 divide-x divide-gold/25 border-t border-gold/25 pt-3.5">
                       <div className="px-2 text-center">
-                        <p className="eyebrow text-goldMuted">Nikkah</p>
+                        <p className="eyebrow font-caps text-goldMuted" style={{ fontSize: '0.6rem', letterSpacing: '0.26em' }}>Nikkah</p>
                         <p className="mt-1 font-serif text-[clamp(0.84rem,3vw,0.96rem)] italic text-darkOlive/85">
                           {wedding.time.nikkah}
                         </p>
                       </div>
                       <div className="px-2 text-center">
-                        <p className="eyebrow text-goldMuted">Wedding Ceremony</p>
+                        <p className="eyebrow font-caps text-goldMuted" style={{ fontSize: '0.6rem', letterSpacing: '0.26em' }}>Wedding Ceremony</p>
                         <p className="mt-1 font-serif text-[clamp(0.84rem,3vw,0.96rem)] italic text-darkOlive/85">
                           {wedding.time.ceremony}
                         </p>
                       </div>
                     </div>
+
+                    <p className="mt-3 text-center font-serif text-[clamp(0.72rem,2.7vw,0.82rem)] italic leading-snug text-darkOlive/60">
+                      Both celebrations — each with its own nikkah &amp; ceremony, held back to back
+                    </p>
                   </div>
                 </Reveal>
               </RevealGate>
@@ -334,7 +344,7 @@ export default function InvitationCard({ revealed }) {
                 <Reveal delay={0.05} y={16} amount={0.18} className="mt-8 w-full">
                   <div className="flex items-center justify-center gap-2.5">
                     <Sprig className="h-3.5 w-6 text-gold/65" strokeWidth={0.9} />
-                    <p className="eyebrow text-goldMuted">{wedding.texts.venueLabel}</p>
+                    <p className="eyebrow font-caps text-goldMuted" style={{ fontSize: '0.64rem', letterSpacing: '0.36em' }}>{wedding.texts.venueLabel}</p>
                     <Sprig className="h-3.5 w-6 text-gold/65" strokeWidth={0.9} flip />
                   </div>
                   <p
@@ -425,25 +435,8 @@ export default function InvitationCard({ revealed }) {
               </RevealGate>
             </div>
 
-            {/* botanical rose & jasmine bouquets framing the lower corners */}
-            <motion.img
-              src="/media/floral-bouquet-corner.png"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="pointer-events-none absolute -bottom-3 -left-3 w-[32%] max-w-[9.5rem] opacity-85 sm:-bottom-4 sm:-left-4 sm:w-[30%] sm:max-w-[10.5rem]"
-              style={{ y: cardFloralA, rotate: -90 }}
-            />
-            <motion.img
-              src="/media/floral-bouquet-corner.png"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="pointer-events-none absolute -bottom-3 -right-3 w-[32%] max-w-[9.5rem] opacity-80 sm:-bottom-4 sm:-right-4 sm:w-[30%] sm:max-w-[10.5rem]"
-              style={{ y: cardFloralB, rotate: 180 }}
-            />
+            {/* small gold scroll at the bottom-left corner, mirroring the reference */}
+            <CornerCurl className="pointer-events-none absolute bottom-[0.9rem] left-[0.9rem] h-6 w-6 text-gold/45 [transform:scaleY(-1)]" />
           </motion.article>
         </div>
 
@@ -468,5 +461,64 @@ export default function InvitationCard({ revealed }) {
         </motion.div>
       </div>
     </section>
+  )
+}
+
+/**
+ * One couple on the card — calligraphy name, parentage, gold ampersand.
+ * Rendered twice: two wedding functions on the same day.
+ */
+function Couple({ couple, delay = 0, as: Tag = 'h2', titleId, reduce, revealed }) {
+  const EASE_INNER = [0.22, 1, 0.36, 1]
+  return (
+    <Reveal delay={delay} y={10} duration={0.8} className="mt-4 w-full">
+      <Tag
+        id={titleId}
+        className="flex flex-col items-center text-[#2b2213]"
+      >
+        <span
+          className="font-script font-normal leading-[1.28]"
+          style={{ fontSize: 'clamp(1.7rem, 7vw, 2.75rem)', letterSpacing: '0.02em' }}
+        >
+          {couple.brideDisplay}
+        </span>
+        <span className="mt-1 font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/70">
+          {couple.brideParents}
+        </span>
+
+        <span className="my-2.5 flex items-center gap-3">
+          <motion.span
+            aria-hidden="true"
+            className="h-px w-9 origin-right bg-gold/55"
+            initial={reduce ? false : { scaleX: 0 }}
+            animate={revealed ? { scaleX: 1 } : {}}
+            transition={{ duration: 1.1, ease: EASE_INNER, delay: delay + 0.25 }}
+          />
+          <span
+            className="font-script text-goldMuted"
+            style={{ fontSize: 'clamp(1.5rem, 5.6vw, 2.2rem)', lineHeight: 1 }}
+          >
+            &amp;
+          </span>
+          <motion.span
+            aria-hidden="true"
+            className="h-px w-9 origin-left bg-gold/55"
+            initial={reduce ? false : { scaleX: 0 }}
+            animate={revealed ? { scaleX: 1 } : {}}
+            transition={{ duration: 1.1, ease: EASE_INNER, delay: delay + 0.25 }}
+          />
+        </span>
+
+        <span
+          className="balance font-script font-normal leading-[1.28]"
+          style={{ fontSize: 'clamp(1.7rem, 7vw, 2.75rem)', letterSpacing: '0.02em' }}
+        >
+          {couple.groomDisplay}
+        </span>
+        <span className="mt-1 font-serif text-[clamp(0.8rem,3vw,0.94rem)] italic tracking-[0.03em] text-darkOlive/70">
+          {couple.groomParents}
+        </span>
+      </Tag>
+    </Reveal>
   )
 }

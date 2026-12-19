@@ -11,6 +11,29 @@ export const wedding = {
   groomParents: 'Son of Faizal & Sulaika',
   initials: { left: 'S', right: 'F' },
   monogram: 'S · F',
+  /* two wedding functions on the same day — order is the order of the day */
+  couples: [
+    {
+      id: 'sifna-fazil',
+      bride: 'Sifna K',
+      brideDisplay: 'SIFNA K',
+      brideParents: 'Daughter of Kunhi Mohammed & Mumthaz',
+      groom: 'Mohammed Fazil',
+      groomDisplay: 'MOHAMMED FAZIL',
+      groomParents: 'Son of Faizal & Sulaika',
+    },
+    {
+      id: 'safna-ameer',
+      bride: 'Safna',
+      brideDisplay: 'SAFNA',
+      brideParents: 'Daughter of Kunhi Mohammed & Mumthaz',
+      groom: 'Ameer',
+      groomDisplay: 'AMEER',
+      groomParents: 'Son of Kunjalavihaji & Fathima',
+    },
+  ],
+  /* embossed on the wax seal: S·F · S·A */
+  sealInitials: ['S', 'F', 'S', 'A'],
   // Sunday, 17 January 2027, Nikkah 9:00–10:00 AM, Wedding Ceremony starting 11:00 AM IST
   dateISO: '2027-01-17T09:00:00+05:30',
   date: {

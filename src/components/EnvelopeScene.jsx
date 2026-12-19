@@ -171,16 +171,24 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
             {wedding.texts.openingEyebrow}
           </p>
 
-          <h1 className="mt-2 flex flex-col items-center font-display font-normal leading-[1.1] text-ivory/95 sm:mt-2.5">
-            <span className="text-[clamp(1.26rem,5.5vw,2.35rem)] tracking-[0.16em]">
-              {wedding.brideDisplay}
-            </span>
-            <span className="my-[0.1em] font-serif text-[0.76em] italic tracking-[0.1em] text-gold">
-              &amp;
-            </span>
-            <span className="text-[clamp(1.26rem,5.5vw,2.35rem)] tracking-[0.16em]">
-              {wedding.groomDisplay}
-            </span>
+          <h1 className="mt-2 flex flex-col items-center font-display font-normal leading-[1.15] text-ivory/95 sm:mt-2.5">
+            {wedding.couples.map((c, i) => (
+              <span key={c.id} className="flex flex-col items-center">
+                {i > 0 && (
+                  <span aria-hidden="true" className="my-1.5 flex items-center gap-2 text-gold">
+                    <span className="h-px w-6 bg-gold/45" />
+                    <span className="font-serif text-[0.62em] italic">◆</span>
+                    <span className="h-px w-6 bg-gold/45" />
+                  </span>
+                )}
+                <span
+                  className="text-[clamp(1.02rem,4.4vw,1.9rem)] tracking-[0.1em]"
+                  style={{ fontFamily: "'Pinyon Script', cursive", fontSize: 'clamp(1.2rem,4.9vw,2.5rem)', letterSpacing: '0.04em', lineHeight: 1.35 }}
+                >
+                  {c.brideDisplay} <span className="text-gold">&amp;</span> {c.groomDisplay}
+                </span>
+              </span>
+            ))}
           </h1>
 
           <Divider className="mt-2.5 sm:mt-3" max="max-w-[11rem]" />
@@ -417,7 +425,7 @@ function Envelope({
           >
             <div className="h-full w-full" style={{ transform: 'scaleY(-1)' }}>
               <img
-                src="/media/envelope-liner.jpg"
+                src="/media/envelope-liner-damask.png"
                 alt=""
                 aria-hidden="true"
                 className="h-full w-full object-cover object-bottom opacity-95"
@@ -463,7 +471,7 @@ function Envelope({
         transition={sinkTransition}
       >
         <img
-          src="/media/envelope-liner.jpg"
+          src="/media/envelope-liner-damask.png"
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover object-bottom opacity-95"
@@ -642,12 +650,12 @@ function LetterFace({ visible }) {
         transition={{ duration: 1.4, ease: 'easeInOut', delay: visible ? 0.2 : 0 }}
       />
 
-      <div className="relative flex h-full flex-col items-center justify-center px-[1.5em] pt-[24%] text-center">
+      <div className="relative flex h-full flex-col items-center justify-center px-[1.5em] pt-[18%] text-center">
         <p
           className="font-display leading-none text-gold/90"
           style={{ fontSize: '0.58em', letterSpacing: '0.4em' }}
         >
-          S · F
+          S · F &nbsp;·&nbsp; S · A
         </p>
 
         <p
@@ -659,26 +667,19 @@ function LetterFace({ visible }) {
           {wedding.arabic.bismillah}
         </p>
 
-        <p
-          className="mt-[0.35em] font-display text-darkOlive"
-          style={{ fontSize: '1.14em', letterSpacing: '0.11em' }}
-        >
-          {wedding.brideDisplay}
-        </p>
-
-        <span
-          className="my-[0.04em] font-serif italic text-gold"
-          style={{ fontSize: '0.68em' }}
-        >
-          &amp;
-        </span>
-
-        <p
-          className="font-display text-darkOlive"
-          style={{ fontSize: '1.14em', letterSpacing: '0.11em' }}
-        >
-          {wedding.groomDisplay}
-        </p>
+        {wedding.couples.map((c, i) => (
+          <span key={c.id} className="flex flex-col items-center">
+            {i > 0 && (
+              <span aria-hidden="true" className="my-[0.18em] h-px w-[3.4em] bg-gold/45" />
+            )}
+            <p
+              className="font-script text-darkOlive"
+              style={{ fontSize: '1.5em', lineHeight: 1.45 }}
+            >
+              {c.brideDisplay} <span className="text-gold">&amp;</span> {c.groomDisplay}
+            </p>
+          </span>
+        ))}
 
         <div aria-hidden="true" className="mt-[0.55em] h-px w-[4em] bg-gold/45" />
 
@@ -879,7 +880,7 @@ function Ribbon({
             animate={sealCracked ? { scale: [1, 0.95, 1.04] } : { scale: 1 }}
             transition={{ duration: reduce ? 0.14 : 0.24, ease: EASE }}
           >
-            <WaxSeal size="100%" className="h-full w-full" cracked={sealCracked} />
+            <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} cracked={sealCracked} />
           </motion.div>
         )}
 
@@ -916,7 +917,7 @@ function Ribbon({
                 opacity: { duration: reduce ? 0.18 : 0.38, delay: reduce ? 0 : 0.22 },
               }}
             >
-              <WaxSeal size="100%" className="h-full w-full" />
+              <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} />
             </motion.div>
             <motion.div
               className="absolute inset-0"
@@ -934,7 +935,7 @@ function Ribbon({
                 delay: reduce ? 0 : 0.03,
               }}
             >
-              <WaxSeal size="100%" className="h-full w-full" />
+              <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} />
             </motion.div>
           </>
         )}
