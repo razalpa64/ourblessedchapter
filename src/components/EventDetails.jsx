@@ -40,6 +40,18 @@ const details = [
  */
 export default function EventDetails() {
   const [saved, setSaved] = useState(false)
+  const [mapLive, setMapLive] = useState(false)
+
+  // A loaded cross-origin map reports a null contentDocument; an accessible
+  // one means the frame never left about:blank (blocked, offline, embed
+  // rejected) — keep the venue sketch showing instead of a blank box.
+  const handleMapLoad = (event) => {
+    try {
+      if (!event.target.contentDocument) setMapLive(true)
+    } catch {
+      setMapLive(true)
+    }
+  }
   const onSaveDate = () => {
     downloadWeddingCalendar()
     setSaved(true)
@@ -174,14 +186,25 @@ export default function EventDetails() {
               <CornerCurl className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-6 w-6 text-gold/60 [transform:scaleY(-1)]" />
               <CornerCurl className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-6 w-6 text-gold/60 [transform:scale(-1)]" />
 
+              {/* venue sketch under the frame: if Google can't load (CSP
+                  block, offline, embed retired) the box still shows the venue */}
               <div className="relative overflow-hidden bg-[#e8e0d0]">
+                <img
+                  src="/media/venue-sketch.webp"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
                 <iframe
                   src={mapsEmbed}
                   title={`Map showing the location of ${wedding.venue.name} in Kottakkal, Kerala`}
-                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
-                  className="block h-[230px] w-full border-0 sm:h-[270px]"
+                  onLoad={handleMapLoad}
+                  className={`block h-[230px] w-full border-0 transition-opacity duration-700 sm:h-[270px] ${
+                    mapLive ? 'opacity-100' : 'opacity-0'
+                  }`}
                   style={{ filter: 'saturate(0.76) sepia(0.06) contrast(1.03)' }}
                 />
                 <div

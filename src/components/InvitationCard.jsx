@@ -450,13 +450,13 @@ export default function InvitationCard({ revealed }) {
           </motion.article>
         </div>
 
-        {/* scroll cue — bottom-left so the jasmine cluster never covers it;
-            z-10 keeps it above any drifting petals */}
+        {/* scroll cue — centered under the card now; mt-24 drops it clear of
+            the jasmine cluster, which hangs ~60px past the card bottom */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={revealed ? { opacity: 1 } : {}}
           transition={{ duration: 1.4, delay: 1.1 }}
-          className="relative z-10 mt-8 flex flex-col items-center gap-3 self-start ml-[8%] sm:ml-[10%]"
+          className="relative z-10 mt-24 flex flex-col items-center gap-3"
           aria-hidden="true"
         >
           <span className="font-sans text-[0.5rem] uppercase tracking-[0.42em] text-champagne/45">
