@@ -228,7 +228,13 @@ export default function InvitationCard({ revealed }) {
                 rotate: { duration: 13, repeat: Infinity, ease: 'easeInOut' },
               }}
               className="pointer-events-none absolute -bottom-[4%] -right-[8%] w-[58%] max-w-[21.5rem] drop-shadow-[0_10px_18px_rgba(40,36,14,0.28)] sm:-bottom-[3%] sm:-right-[7%]"
-              style={{ y: cardFloralB }}
+              style={{
+                y: cardFloralB,
+                /* the art file has foliage flush against its canvas top edge —
+                   feather it so no hard cut line shows through the bouquet */
+                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 16%)',
+                maskImage: 'linear-gradient(to bottom, transparent 0%, #000 16%)',
+              }}
             />
 
             {/* subtle watermarked botanical wreath behind couple names */}
