@@ -93,7 +93,7 @@ export default function InvitationCard({ revealed }) {
             style={{
               borderRadius: '999px 999px 10px 10px',
               paddingInline: 'clamp(1.2rem, 5.2vw, 2.9rem)',
-              paddingTop: 'clamp(9.4rem, 34vw, 12.8rem)',
+              paddingTop: 'clamp(8.4rem, 31vw, 11.6rem)',
               paddingBottom: 'clamp(3.6rem, 11.5vw, 4.5rem)',
               willChange: 'transform, opacity',
               boxShadow:
@@ -171,6 +171,16 @@ export default function InvitationCard({ revealed }) {
               }}
               className="pointer-events-none absolute -left-[7%] -top-[5%] w-[58%] max-w-[21rem] drop-shadow-[0_10px_18px_rgba(40,36,14,0.28)] sm:-left-[6%] sm:-top-[4%]"
               style={{ y: cardFloralA }}
+            />
+            {/* ——— centred anemone crest filling the arch dome ——— */}
+            <motion.img
+              src="/media/floral-sprig.png"
+              alt=""
+              aria-hidden="true"
+              initial={reduce ? false : { opacity: 0, y: -8 }}
+              animate={revealed ? { opacity: 0.97, y: 0 } : {}}
+              transition={{ duration: 1.1, ease: EASE, delay: 0.3 }}
+              className="pointer-events-none absolute inset-x-0 top-[1%] mx-auto w-[52%] max-w-[17rem] -rotate-2 drop-shadow-[0_8px_14px_rgba(40,36,14,0.22)]"
             />
             <motion.img
               src="/media/floral-sprig.png"
