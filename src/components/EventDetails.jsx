@@ -175,7 +175,7 @@ export default function EventDetails() {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute bottom-[7%] right-0 w-[min(42vw,12rem)] rotate-180 opacity-60 sm:bottom-[6%] sm:right-0 sm:w-[min(23vw,15rem)] sm:opacity-75"
+        className="pointer-events-none absolute bottom-[3%] right-0 w-[min(42vw,12rem)] rotate-180 opacity-60 sm:bottom-[6%] sm:right-0 sm:w-[min(23vw,15rem)] sm:opacity-75"
       />
       <img
         src="/media/floral-bouquet-corner.webp"
