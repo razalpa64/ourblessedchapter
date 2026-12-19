@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 import { CalendarCheck, CalendarDays, CalendarPlus, Clock, ExternalLink, HeartHandshake, MapPin, Navigation } from 'lucide-react'
-import { mapsDirections, mapsEmbed, mapsUrl, wedding } from '../data/wedding'
+import { mapsDirections, mapsUrl, venueGeo, wedding } from '../data/wedding'
 import { downloadWeddingCalendar } from '../utils/calendar'
 import { CornerCurl, Divider, Flourish } from './Ornaments'
 import { Reveal } from './Reveal'
@@ -40,18 +42,81 @@ const details = [
  */
 export default function EventDetails() {
   const [saved, setSaved] = useState(false)
-  const [mapLive, setMapLive] = useState(false)
+  const [tilesReady, setTilesReady] = useState(false)
+  const mapElRef = useRef(null)
 
-  // A loaded cross-origin map reports a null contentDocument; an accessible
-  // one means the frame never left about:blank (blocked, offline, embed
-  // rejected) — keep the venue sketch showing instead of a blank box.
-  const handleMapLoad = (event) => {
-    try {
-      if (!event.target.contentDocument) setMapLive(true)
-    } catch {
-      setMapLive(true)
+  /* Live OpenStreetMap — no key, no embed frame that a proxy can block.
+     The sketch underneath stays visible until the tiles actually arrive,
+     and the pin starts on the verified town centre then flies to the
+     building once Nominatim geocodes the real address. */
+  useEffect(() => {
+    if (!mapElRef.current) return undefined
+    setTilesReady(false)
+    const mobile = window.matchMedia('(hover: none), (max-width: 640px)').matches
+    const map = L.map(mapElRef.current, {
+      zoomControl: false,
+      scrollWheelZoom: false,
+      dragging: !mobile,
+      doubleClickZoom: true,
+      attributionControl: true,
+      fadeAnimation: true,
+    })
+    map.attributionControl.setPrefix('')
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors',
+    })
+    tiles.on('load', () => setTilesReady(true))
+    tiles.addTo(map)
+
+    const goldPin = L.divIcon({
+      className: '',
+      iconSize: [26, 34],
+      iconAnchor: [13, 32],
+      html:
+        '<span style="display:block;filter:drop-shadow(0 3px 4px rgba(30,20,8,0.45))">' +
+        '<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true">' +
+        '<path d="M13 1C6.4 1 1 6.4 1 13c0 8.6 12 20 12 20s12-11.4 12-20C25 6.4 19.6 1 13 1z" fill="#b69a60" stroke="#77572a" stroke-width="1.4"/>' +
+        '<circle cx="13" cy="13" r="4.6" fill="#2b2213"/></svg></span>',
+    })
+    const marker = L.marker(venueGeo.defaultCenter, { icon: goldPin, keyboard: false }).addTo(map)
+    map.setView(venueGeo.defaultCenter, venueGeo.defaultZoom, { animate: false })
+
+    // refine the pin with a live geocode of the supplied address
+    let cancelled = false
+    ;(async () => {
+      for (const q of [venueGeo.query, venueGeo.fallbackQuery]) {
+        try {
+          const url =
+            'https://nominatim.openstreetmap.org/search?format=json&limit=1' +
+            '&viewbox=75.90,11.06,76.06,10.94&bounded=1&q=' +
+            encodeURIComponent(q)
+          const res = await fetch(url, { headers: { Accept: 'application/json' } })
+          if (!res.ok) continue
+          const data = await res.json()
+          if (!cancelled && Array.isArray(data) && data.length) {
+            const ll = [parseFloat(data[0].lat), parseFloat(data[0].lon)]
+            if (ll.every(Number.isFinite)) {
+              marker.setLatLng(ll)
+              map.flyTo(ll, venueGeo.geocodedZoom, { duration: 1.4 })
+              break
+            }
+          }
+        } catch {
+          /* network blocked → keep the verified fallback pin */
+        }
+      }
+    })()
+
+    // the map mounts mid-reveal; give its container a beat to settle
+    const t = window.setTimeout(() => map.invalidateSize(), 700)
+    return () => {
+      cancelled = true
+      window.clearTimeout(t)
+      map.remove()
     }
-  }
+  }, [])
+
   const onSaveDate = () => {
     downloadWeddingCalendar()
     setSaved(true)
@@ -186,9 +251,10 @@ export default function EventDetails() {
               <CornerCurl className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-6 w-6 text-gold/60 [transform:scaleY(-1)]" />
               <CornerCurl className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-6 w-6 text-gold/60 [transform:scale(-1)]" />
 
-              {/* venue sketch under the frame: if Google can't load (CSP
-                  block, offline, embed retired) the box still shows the venue */}
-              <div className="relative overflow-hidden bg-[#e8e0d0]">
+              {/* live map over the venue sketch: the sketch shows through
+                  until the OpenStreetMap tiles are actually loaded.
+                  The wrapper carries the height (all children are absolute) */}
+              <div className="relative h-[230px] overflow-hidden bg-[#e8e0d0] sm:h-[270px]">
                 <img
                   src="/media/venue-sketch.webp"
                   alt=""
@@ -196,16 +262,19 @@ export default function EventDetails() {
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-                <iframe
-                  src={mapsEmbed}
-                  title={`Map showing the location of ${wedding.venue.name} in Kottakkal, Kerala`}
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  onLoad={handleMapLoad}
-                  className={`block h-[230px] w-full border-0 transition-opacity duration-700 sm:h-[270px] ${
-                    mapLive ? 'opacity-100' : 'opacity-0'
-                  }`}
-                  style={{ filter: 'saturate(0.76) sepia(0.06) contrast(1.03)' }}
+                {/* className is pinned (incl. leaflet-container) so React
+                    re-renders never wipe the classes Leaflet adds at init;
+                    opacity lives in style, which React updates per-property */}
+                <div
+                  ref={mapElRef}
+                  aria-label={`Map showing the location of ${wedding.venue.name} in Kottakkal, Kerala`}
+                  className="leaflet-container absolute inset-0 h-[230px] w-full transition-opacity duration-700 sm:h-[270px]"
+                  style={{
+                    background: 'transparent',
+                    isolation: 'isolate',
+                    filter: 'saturate(0.76) sepia(0.06) contrast(1.03)',
+                    opacity: tilesReady ? 1 : 0,
+                  }}
                 />
                 <div
                   aria-hidden="true"

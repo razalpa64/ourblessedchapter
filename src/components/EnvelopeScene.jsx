@@ -22,16 +22,17 @@ const SILK = [0.28, 0.85, 0.32, 1]
  *
  * Physically grounded sequence:
  *   0.00s ribbonUntie — bow loops draw inward through the knot as tails tug out
- *   0.46s ribbonGone  — ribbon sashes retract cleanly inside envelope edges & fade
- *   0.82s sealCrack   — golden hairline fracture appears across the wax seal
- *   1.08s sealBreak   — wax halves split apart and tumble with golden flecks
- *   1.42s flapOpen    — header lifts away; 3D flap folds open (-174deg), revealing
- *                       the emerald botanical liner & pocket mouth
- *   2.15s letterRise  — arched ivory card slides smoothly UP out of the pocket
+ *   0.43s ribbonGone  — ribbon sashes retract cleanly inside envelope edges & fade
+ *   0.78s sealDrop    — the wax seal presses, then falls away and dissolves in
+ *                       one soft motion (no crack, no shatter, no tumbling halves)
+ *   1.33s flapOpen    — header lifts away WHILE the seal is still dissolving;
+ *                       3D flap folds open (-174deg), revealing the emerald
+ *                       botanical liner & pocket mouth
+ *   1.98s letterRise  — arched ivory card slides smoothly UP out of the pocket
  *                       while remaining visibly tucked at its base (NO floating gap!)
- *   3.45s exit        — after a readable hold, the envelope sinks away below while
+ *   3.40s exit        — after a readable hold, the envelope sinks away below while
  *                       the card blooms seamlessly into the full InvitationCard
- *   4.33s onComplete  — unmounts scene & focuses #invitation
+ *   4.30s onComplete  — unmounts scene & focuses #invitation
  */
 export default function EnvelopeScene({ onComplete, onReveal }) {
   const reduce = useReducedMotion()
@@ -79,17 +80,16 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
       timers.current.push(setTimeout(() => alive.current && fn(), ms * speed))
 
     at(0, () => setStage('ribbonUntie'))
-    at(460, () => setStage('ribbonGone'))
-    at(820, () => setStage('sealCrack'))
-    at(1080, () => setStage('sealBreak'))
-    at(1420, () => setStage('flapOpen'))
-    at(1840, () => setFlapBehind(true))
-    at(2150, () => setStage('letterRise'))
-    at(3450, () => {
+    at(430, () => setStage('ribbonGone'))
+    at(780, () => setStage('sealDrop'))
+    at(1330, () => setStage('flapOpen'))
+    at(1780, () => setFlapBehind(true))
+    at(1980, () => setStage('letterRise'))
+    at(3400, () => {
       setStage('exit')
       onReveal?.()
     })
-    at(4330, () => onComplete())
+    at(4300, () => onComplete())
   }, [busy, stage, reduce, onComplete, onReveal])
 
   const bowPhase =
@@ -102,20 +102,14 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
   const ribbonUntied = stage !== 'sealed'
   const ribbonGone = [
     'ribbonGone',
-    'sealCrack',
-    'sealBreak',
+    'sealDrop',
     'flapOpen',
     'letterRise',
     'exit',
   ].includes(stage)
-  const sealCracked = [
-    'sealCrack',
-    'sealBreak',
-    'flapOpen',
-    'letterRise',
-    'exit',
-  ].includes(stage)
-  const sealBroken = ['sealBreak', 'flapOpen', 'letterRise', 'exit'].includes(stage)
+  const sealDropping = ['sealDrop', 'flapOpen', 'letterRise', 'exit'].includes(
+    stage,
+  )
   const flapOpening = ['flapOpen', 'letterRise', 'exit'].includes(stage)
   const letterUp = ['letterRise', 'exit'].includes(stage)
   const exiting = stage === 'exit'
@@ -240,8 +234,7 @@ export default function EnvelopeScene({ onComplete, onReveal }) {
               bowPhase={bowPhase}
               ribbonUntied={ribbonUntied}
               ribbonGone={ribbonGone}
-              sealCracked={sealCracked}
-              sealBroken={sealBroken}
+              sealDropping={sealDropping}
               flapOpening={flapOpening}
               flapBehind={flapBehind}
               letterUp={letterUp}
@@ -322,8 +315,7 @@ function Envelope({
   bowPhase,
   ribbonUntied,
   ribbonGone,
-  sealCracked,
-  sealBroken,
+  sealDropping,
   flapOpening,
   flapBehind,
   letterUp,
@@ -611,8 +603,7 @@ function Envelope({
           bowPhase={bowPhase}
           untied={ribbonUntied}
           gone={ribbonGone}
-          sealCracked={sealCracked}
-          sealBroken={sealBroken}
+          sealDropping={sealDropping}
           flapOpening={flapOpening}
           reduce={reduce}
         />
@@ -717,25 +708,24 @@ function LetterFace({ visible }) {
 }
 
 /* Satin ribbon sash (clipped cleanly to the envelope so it never sticks out like rigid bars),
-   animated silk bow, and tactile wax seal break */
+   animated silk bow, and the wax seal's soft press-and-fall */
 function Ribbon({
   bowPhase,
   untied,
   gone,
-  sealCracked,
-  sealBroken,
+  sealDropping,
   flapOpening,
   reduce,
 }) {
   const [waxCleared, setWaxCleared] = useState(false)
   useEffect(() => {
-    if (!sealBroken) {
+    if (!sealDropping) {
       setWaxCleared(false)
       return undefined
     }
-    const id = setTimeout(() => setWaxCleared(true), 760)
+    const id = setTimeout(() => setWaxCleared(true), reduce ? 340 : 1000)
     return () => clearTimeout(id)
-  }, [sealBroken])
+  }, [sealDropping, reduce])
 
   const bandStyle = {
     background:
@@ -854,7 +844,7 @@ function Ribbon({
           transform: 'translate(-50%, -50%)',
         }}
       >
-        {/* soft golden pulse on idle */}
+        {/* soft golden pulse on idle — releases quickly once untying begins */}
         <motion.div
           aria-hidden="true"
           className="absolute inset-[-24%] rounded-full"
@@ -864,88 +854,48 @@ function Ribbon({
           }}
           initial={false}
           animate={{ opacity: untied ? 0 : [0.42, 0.88, 0.42] }}
-          transition={{ duration: 4.2, repeat: untied ? 0 : Infinity, ease: 'easeInOut' }}
+          transition={
+            untied
+              ? { opacity: { duration: reduce ? 0.15 : 0.55, ease: 'easeOut' } }
+              : { duration: 4.2, repeat: Infinity, ease: 'easeInOut' }
+          }
         />
 
-        {/* seal contact shadow */}
-        {!sealBroken && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-[6%] rounded-full"
-            style={{
-              background:
-                'radial-gradient(closest-side, rgba(46,32,12,0.34), rgba(46,32,12,0.12) 58%, transparent 76%)',
-              transform: 'translateY(7%) scale(1.04)',
-            }}
-          />
-        )}
-
-        {/* intact / hairline-cracked seal (unmounts the instant it splits for crisp 60fps) */}
-        {!sealBroken && (
+        {/* the seal presses, then falls away and dissolves — one soft
+            continuous motion; no crack, no shatter, no tumbling halves */}
+        {!waxCleared && (
           <motion.div
             className="absolute inset-0"
-            style={{ willChange: 'transform' }}
-            animate={sealCracked ? { scale: [1, 0.95, 1.04] } : { scale: 1 }}
-            transition={{ duration: reduce ? 0.14 : 0.24, ease: EASE }}
-          >
-            <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} cracked={sealCracked} />
-          </motion.div>
-        )}
-
-        {/* brief warm golden flash along the crack */}
-        {sealCracked && !waxCleared && (
-          <motion.span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(255,248,220,0.9) 0%, rgba(216,182,110,0.4) 45%, transparent 75%)',
+            style={{ willChange: 'transform, opacity' }}
+            initial={false}
+            animate={
+              sealDropping
+                ? {
+                    y: ['0%', '6%', '118%'],
+                    rotate: [0, -1.5, 9],
+                    scale: [1, 0.975, 0.9],
+                    opacity: [1, 1, 0],
+                  }
+                : { y: '0%', rotate: 0, scale: 1, opacity: 1 }
+            }
+            transition={{
+              duration: reduce ? 0.25 : 0.92,
+              times: [0, 0.15, 1],
+              ease: [0.4, 0, 0.35, 1],
             }}
-            initial={{ scale: 0.4, opacity: 0.95 }}
-            animate={{ scale: 1.9, opacity: 0 }}
-            transition={{ duration: reduce ? 0.18 : 0.42, ease: 'easeOut' }}
-          />
-        )}
-
-        {/* split wax halves peeling apart & tumbling downward */}
-        {sealBroken && !waxCleared && (
-          <>
-            <motion.div
-              className="absolute inset-0"
+          >
+            {/* seal contact shadow — drops and fades with the wax */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-[6%] rounded-full"
               style={{
-                willChange: 'transform, opacity',
-                clipPath:
-                  'polygon(0 0, 52% 0, 46% 18%, 55% 34%, 46% 52%, 54% 70%, 46% 86%, 51% 100%, 0 100%)',
+                background:
+                  'radial-gradient(closest-side, rgba(46,32,12,0.34), rgba(46,32,12,0.12) 58%, transparent 76%)',
+                transform: 'translateY(7%) scale(1.04)',
               }}
-              initial={{ x: 0, y: 0, rotate: 0, scale: 1.02, opacity: 1 }}
-              animate={{ x: '-38%', y: '52%', rotate: -34, scale: 0.86, opacity: 0 }}
-              transition={{
-                duration: reduce ? 0.22 : 0.68,
-                ease: SILK,
-                opacity: { duration: reduce ? 0.18 : 0.38, delay: reduce ? 0 : 0.22 },
-              }}
-            >
-              <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} />
-            </motion.div>
-            <motion.div
-              className="absolute inset-0"
-              style={{
-                willChange: 'transform, opacity',
-                clipPath:
-                  'polygon(52% 0, 100% 0, 100% 100%, 51% 100%, 46% 86%, 54% 70%, 46% 52%, 55% 34%, 46% 18%)',
-              }}
-              initial={{ x: 0, y: 0, rotate: 0, scale: 1.02, opacity: 1 }}
-              animate={{ x: '38%', y: '52%', rotate: 34, scale: 0.86, opacity: 0 }}
-              transition={{
-                duration: reduce ? 0.22 : 0.68,
-                ease: SILK,
-                opacity: { duration: reduce ? 0.18 : 0.38, delay: reduce ? 0 : 0.24 },
-                delay: reduce ? 0 : 0.03,
-              }}
-            >
-              <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} />
-            </motion.div>
-          </>
+            />
+            <WaxSeal size="100%" className="h-full w-full" initials={wedding.sealInitials} />
+          </motion.div>
         )}
       </div>
 

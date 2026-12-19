@@ -111,11 +111,18 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encode
   wedding.mapsQuery
 )}`
 
-/* live map — the venue is resolved by Google from the address text,
-   so no coordinates have to be invented or hard-coded */
-export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(
-  wedding.mapsQuery
-)}&z=15&hl=en&output=embed`
+/* live map — the browser geocodes the venue address with OpenStreetMap
+   Nominatim (viewbox-biased to Kottakkal) and drops the pin on the real
+   building; the town-centre point below is a verified published fallback
+   (Kottakkal, Kerala — 11.000112, 75.998833, latlong.net) so nothing is
+   ever invented. */
+export const venueGeo = {
+  query: wedding.mapsQuery,
+  fallbackQuery: 'Kalluvettupara, Kottakkal, Kerala',
+  defaultCenter: [11.000112, 75.998833],
+  defaultZoom: 14,
+  geocodedZoom: 16,
+}
 
 export const mapsDirections = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
   wedding.mapsQuery
