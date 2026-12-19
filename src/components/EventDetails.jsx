@@ -57,7 +57,11 @@ export default function EventDetails() {
       zoomControl: false,
       scrollWheelZoom: false,
       dragging: !mobile,
-      doubleClickZoom: true,
+      // a click anywhere on the map opens Google Maps (see below), so
+      // double-click zoom would fight the navigation — and keyboard pan
+      // gives way to Enter/Space opening the link instead
+      doubleClickZoom: false,
+      keyboard: false,
       attributionControl: true,
       fadeAnimation: true,
     })
@@ -81,6 +85,41 @@ export default function EventDetails() {
     })
     const marker = L.marker(venueGeo.defaultCenter, { icon: goldPin, keyboard: false }).addTo(map)
     map.setView(venueGeo.defaultCenter, venueGeo.defaultZoom, { animate: false })
+
+    // tap/click the map → jump to the same location in Google Maps.
+    // Leaflet suppresses clicks after its own drags, but dragging is
+    // disabled on touch widths — so track pointer movement ourselves
+    // and ignore anything that moved more than a tap's worth.
+    const container = map.getContainer()
+    let downX = 0
+    let downY = 0
+    let isDown = false
+    let moved = false
+    container.addEventListener('pointerdown', (e) => {
+      isDown = true
+      moved = false
+      downX = e.clientX
+      downY = e.clientY
+    })
+    container.addEventListener(
+      'pointermove',
+      (e) => {
+        if (isDown && Math.hypot(e.clientX - downX, e.clientY - downY) > 8) {
+          moved = true
+        }
+      },
+      { passive: true },
+    )
+    container.addEventListener('pointerup', () => {
+      isDown = false
+    })
+    container.addEventListener('pointercancel', () => {
+      isDown = false
+    })
+    map.on('click', () => {
+      if (moved) return
+      window.open(mapsUrl, '_blank', 'noopener,noreferrer')
+    })
 
     // refine the pin with a live geocode of the supplied address
     let cancelled = false
@@ -267,13 +306,22 @@ export default function EventDetails() {
                     opacity lives in style, which React updates per-property */}
                 <div
                   ref={mapElRef}
-                  aria-label={`Map showing the location of ${wedding.venue.name} in Kottakkal, Kerala`}
+                  role="link"
+                  tabIndex={0}
+                  aria-label={`Open ${wedding.venue.name} in Google Maps — Kottakkal, Kerala`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      window.open(mapsUrl, '_blank', 'noopener,noreferrer')
+                    }
+                  }}
                   className="leaflet-container absolute inset-0 h-[230px] w-full transition-opacity duration-700 sm:h-[270px]"
                   style={{
                     background: 'transparent',
                     isolation: 'isolate',
                     filter: 'saturate(0.76) sepia(0.06) contrast(1.03)',
                     opacity: tilesReady ? 1 : 0,
+                    cursor: 'pointer',
                   }}
                 />
                 <div
