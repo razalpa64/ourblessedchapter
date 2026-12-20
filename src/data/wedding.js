@@ -3,10 +3,10 @@
  * Nothing here may be invented — every value is supplied by the couple.
  */
 export const wedding = {
-  bride: 'Sifna K',
-  groom: 'Mohammed Fazil',
-  brideDisplay: 'SIFNA K',
-  groomDisplay: 'MOHAMMED FAZIL',
+  bride: 'Sifna',
+  groom: 'Fazil',
+  brideDisplay: 'SIFNA',
+  groomDisplay: 'FAZIL',
   brideParents: 'Daughter of Kunhi Mohammed & Mumthaz',
   groomParents: 'Son of Faizal & Sulaika',
   initials: { left: 'S', right: 'F' },
@@ -15,11 +15,11 @@ export const wedding = {
   couples: [
     {
       id: 'sifna-fazil',
-      bride: 'Sifna K',
-      brideDisplay: 'SIFNA K',
+      bride: 'Sifna',
+      brideDisplay: 'SIFNA',
       brideParents: 'Daughter of Kunhi Mohammed & Mumthaz',
-      groom: 'Mohammed Fazil',
-      groomDisplay: 'MOHAMMED FAZIL',
+      groom: 'Fazil',
+      groomDisplay: 'FAZIL',
       groomParents: 'Son of Faizal & Sulaika',
     },
     {
